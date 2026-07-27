@@ -22,7 +22,10 @@
       "Bash(curl -s*)",
       "Bash(python3 -m http.server*)",
       "WebSearch",
-      "WebFetch(domain:www.flaticon.com)"
+      "WebFetch(domain:www.flaticon.com)",
+      "Bash(awk -F': ' '$2 > 500 { print }')",
+      "Bash([ -x \"$CHROME\" ])",
+      "Bash(echo found *)"
     ]
   }
 }
