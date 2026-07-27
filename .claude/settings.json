@@ -23,11 +23,9 @@
       "Bash(python3 -m http.server*)",
       "WebSearch",
       "WebFetch(domain:www.flaticon.com)",
-      "Bash(awk '{ print NR\": \"length\\($0\\) }' /Users/anuhal/workspace/projects/kloudbiz.com/posters/aishers-poster.html)",
       "Bash(awk -F': ' '$2 > 500 { print }')",
       "Bash([ -x \"$CHROME\" ])",
-      "Bash(echo found *)",
-      "Read(//Applications/**)"
+      "Bash(echo found *)"
     ]
   }
 }
