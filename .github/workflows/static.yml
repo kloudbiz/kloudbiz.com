@@ -36,9 +36,9 @@ jobs:
       - name: Prepare deploy directory
         run: |
           mkdir _site
-          cp index.html _site/
+          cp index.html analysis.html sports.html about.html contact.html _site/
           cp sw.js _site/
-          cp -r public _site/public
+          cp -r assets _site/assets
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,1623 +1,312 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kloudbiz — Power your business with AI & Cloud!</title>
-<meta name="description" content="Kloudbiz builds websites, Google Business listings, Android and iOS apps, AI training tools, and digital content — based in Melbourne, Australia. Message us on WhatsApp.">
-<meta name="theme-color" content="#f4f6fb">
-<link rel="canonical" href="https://kloudbiz.com/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='sans-serif' font-weight='700' fill='%233a5ad9'>K</text></svg>">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://kloudbiz.com/">
-<meta property="og:site_name" content="Kloudbiz">
-<meta property="og:title" content="Kloudbiz — Power your business with AI &amp; Cloud">
-<meta property="og:description" content="Websites, Google Business listings, Android and iOS apps, AI training tools, and digital content. Melbourne-based digital studio.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Kloudbiz — Power your business with AI &amp; Cloud">
-<meta name="twitter:description" content="Websites, apps, AI tools, and digital content. Melbourne-based digital studio. Message us on WhatsApp.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kloudbiz","description":"Kloudbiz builds websites, Google Business listings, Android and iOS apps, AI training tools, and digital content.","url":"https://kloudbiz.com","telephone":"+61414491510","email":"info@kloudbiz.com","founder":{"@type":"Person","name":"Anurag Kulkarni"},"address":{"@type":"PostalAddress","addressLocality":"Melbourne","addressRegion":"VIC","addressCountry":"AU"},"areaServed":"Australia"}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  /* ================================================================
-     THEME PALETTE CONFIG
-     Every colour on the site derives from the five role variables
-     below, defined once per mode. Re-skin the whole site by editing
-     these hex codes, or switch palettes live via the header picker
-     (see PALETTES in the script at the bottom of this file).
-       --c?-bg       page background
-       --c?-text     primary text
-       --c?-accent   primary accent + links   (Accent 1)
-       --c?-accent2  soft secondary surface   (Accent 2)
-       --c?-cta      buttons / focus / accents (Button/CTA)
-     Prefix cl- = light mode, cd- = dark mode. Defaults below are the
-     "Clean Slate" palette; the script overrides them from PALETTES +
-     localStorage on load. --wa-green stays fixed (WhatsApp brand).
-     ================================================================ */
-  :root{
-    --cl-bg:#FAFAFA; --cl-text:#1A1A2E; --cl-accent:#4361EE; --cl-accent2:#B5C0FF; --cl-cta:#3A0CA3;
-    --cd-bg:#0F0F1A; --cd-text:#E8E8F0; --cd-accent:#7B93FF; --cd-accent2:#2A2A4A; --cd-cta:#4CC9F0;
-    --wa-green:#25D366;
-    --wa-green-dark:#149048;
-  }
-  :root,[data-theme="light"]{
-    --bg:var(--cl-bg);
-    --bg-soft:color-mix(in srgb, var(--cl-accent2) 55%, var(--cl-bg));
-    --surface:color-mix(in srgb, #ffffff 74%, transparent);
-    --surface-solid:color-mix(in srgb, #ffffff 92%, var(--cl-bg));
-    --border:color-mix(in srgb, var(--cl-text) 11%, transparent);
-    --border-strong:color-mix(in srgb, var(--cl-text) 18%, transparent);
-    --ink:var(--cl-text);
-    --ink-soft:color-mix(in srgb, var(--cl-text) 66%, var(--cl-bg));
-    --ink-faint:color-mix(in srgb, var(--cl-text) 48%, var(--cl-bg));
-    --sky:var(--cl-accent);
-    --sky-strong:color-mix(in srgb, var(--cl-accent) 82%, #000000);
-    --coral:var(--cl-cta);
-    --sun:var(--cl-cta);
-    --cta:var(--cl-cta);
-    --accent-2:var(--cl-accent2);
-    --shadow:0 18px 40px color-mix(in srgb, var(--cl-text) 12%, transparent);
-    --header-bg:color-mix(in srgb, var(--cl-bg) 82%, transparent);
-    --hero-glow:none;
-    color-scheme:light;
-  }
-  [data-theme="dark"]{
-    --bg:var(--cd-bg);
-    --bg-soft:var(--cd-accent2);
-    --surface:color-mix(in srgb, var(--cd-text) 6%, transparent);
-    --surface-solid:color-mix(in srgb, var(--cd-accent2) 86%, var(--cd-text));
-    --border:color-mix(in srgb, var(--cd-text) 13%, transparent);
-    --border-strong:color-mix(in srgb, var(--cd-text) 22%, transparent);
-    --ink:var(--cd-text);
-    --ink-soft:color-mix(in srgb, var(--cd-text) 68%, var(--cd-bg));
-    --ink-faint:color-mix(in srgb, var(--cd-text) 50%, var(--cd-bg));
-    --sky:var(--cd-accent);
-    --sky-strong:color-mix(in srgb, var(--cd-accent) 82%, #ffffff);
-    --coral:var(--cd-cta);
-    --sun:var(--cd-cta);
-    --cta:var(--cd-cta);
-    --accent-2:var(--cd-accent2);
-    --shadow:0 20px 48px rgba(0,0,0,0.55);
-    --header-bg:color-mix(in srgb, var(--cd-bg) 78%, transparent);
-    --hero-glow:
-      radial-gradient(1000px 640px at 8% -12%, color-mix(in srgb, var(--cd-accent) 16%, transparent), transparent 60%),
-      radial-gradient(820px 520px at 102% -6%, color-mix(in srgb, var(--cd-cta) 12%, transparent), transparent 55%),
-      radial-gradient(760px 620px at 88% 26%, color-mix(in srgb, var(--cd-accent) 7%, transparent), transparent 62%);
-    color-scheme:dark;
-  }
-
-  html{font-size:17px;}
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background-color:var(--bg);
-    background-image:var(--hero-glow);
-    background-attachment:fixed;
-    background-repeat:no-repeat;
-    color:var(--ink);
-    font-family:'Inter','Noto Sans',system-ui,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    transition:background-color 0.25s ease,color 0.25s ease;
-  }
-  h1,h2,h3{
-    font-family:'Space Grotesk',sans-serif;
-    margin:0;
-    line-height:1.12;
-    letter-spacing:-0.01em;
-  }
-  h1{letter-spacing:-0.03em;}
-  p{margin:0;}
-  a{color:inherit;text-decoration:none;}
-  img,svg{display:block;max-width:100%;}
-  .container{max-width:1180px;margin:0 auto;padding:0 20px;}
-  .eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    font-size:0.82rem;
-    letter-spacing:0.11em;
-    text-transform:uppercase;
-    color:var(--sky);
-    font-weight:500;
-  }
-  section{padding:72px 0;}
-  .visually-hidden,.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
-
-  .glass{
-    background:var(--surface);
-    border:1px solid var(--border);
-    backdrop-filter:blur(18px);
-    -webkit-backdrop-filter:blur(18px);
-    border-radius:22px;
-  }
-  [data-theme="dark"] .glass{box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);}
-
-  /* buttons */
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;justify-content:center;
-    padding:13px 24px;border-radius:999px;
-    font-family:'Inter',sans-serif;font-weight:600;font-size:0.95rem;
-    border:1.5px solid transparent;cursor:pointer;white-space:nowrap;
-    transition:transform 0.18s ease,box-shadow 0.18s ease,background 0.18s ease,border-color 0.18s ease;
-  }
-  .btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px;}
-  .btn:disabled{opacity:0.42;cursor:not-allowed;pointer-events:none;animation:none;box-shadow:none;}
-  .btn--primary{background:linear-gradient(135deg,var(--wa-green),var(--wa-green-dark));color:#ffffff;box-shadow:0 10px 24px rgba(37,211,102,0.32);}
-  .btn--primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(37,211,102,0.45);}
-  @keyframes wa-pulse{
-    0%,100%{box-shadow:0 10px 24px rgba(37,211,102,0.32);}
-    50%{box-shadow:0 10px 32px rgba(37,211,102,0.62);}
-  }
-  .btn--pulse{animation:wa-pulse 2.4s ease-in-out infinite;}
-  .btn--ghost{background:transparent;border-color:var(--border-strong);color:var(--ink);}
-  .btn--ghost:hover{border-color:var(--sky);color:var(--sky);transform:translateY(-2px);}
-  .btn--block{width:100%;}
-  .btn--lg{padding:16px 28px;font-size:1rem;}
-  .btn[aria-busy="true"]{opacity:0.72;cursor:wait;pointer-events:none;}
-
-  /* theme toggle */
-  .theme-toggle{
-    width:40px;height:40px;border-radius:50%;
-    border:1px solid var(--border-strong);background:var(--surface-solid);
-    display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
-  }
-  .theme-toggle svg{width:18px;height:18px;color:var(--ink);}
-  .theme-toggle .icon-moon{display:none;}
-  [data-theme="dark"] .theme-toggle .icon-sun{display:none;}
-  [data-theme="dark"] .theme-toggle .icon-moon{display:block;}
-
-  /* language picker */
-  .lang-picker{position:relative;display:flex;align-items:center;flex-shrink:0;}
-  .lang-picker__globe{
-    position:absolute;left:11px;width:16px;height:16px;color:var(--ink-soft);pointer-events:none;
-  }
-  .lang-select{
-    appearance:none;-webkit-appearance:none;
-    height:40px;padding:0 30px 0 33px;border-radius:999px;
-    border:1px solid var(--border-strong);background:var(--surface-solid);color:var(--ink);
-    font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238792b5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 11px center;
-  }
-  .lang-select:hover{border-color:var(--sky);}
-  .lang-select:focus-visible{outline:3px solid var(--sun);outline-offset:2px;}
-
-  /* palette picker (mirrors the language picker) */
-  .palette-picker{position:relative;display:flex;align-items:center;flex-shrink:0;}
-  .palette-picker__swatch{
-    position:absolute;left:11px;width:15px;height:15px;pointer-events:none;
-    border-radius:50%;
-    background:linear-gradient(135deg,var(--sky) 40%,var(--cta));
-    box-shadow:0 0 0 1px var(--border-strong) inset;
-  }
-  .palette-select{
-    appearance:none;-webkit-appearance:none;
-    height:40px;padding:0 30px 0 33px;border-radius:999px;
-    border:1px solid var(--border-strong);background:var(--surface-solid);color:var(--ink);
-    font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238792b5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 11px center;
-  }
-  .palette-select:hover{border-color:var(--sky);}
-  .palette-select:focus-visible{outline:3px solid var(--sun);outline-offset:2px;}
-
-  /* header */
-  .site-header{position:sticky;top:0;z-index:60;background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
-  .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1180px;margin:0 auto;}
-  .logo{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.12rem;}
-  .logo-img{height:64px;width:auto;display:block;flex-shrink:0;color:var(--ink);}
-  .nav-links{display:flex;gap:18px;list-style:none;margin:0;padding:0;}
-  .nav-links a{font-weight:600;font-size:0.82rem;white-space:nowrap;position:relative;padding:4px 0;color:var(--ink-soft);}
-  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--coral);transition:width 0.2s ease;}
-  .nav-links a:hover{color:var(--ink);}
-  .nav-links a:hover::after{width:100%;}
-  .nav-right{display:flex;align-items:center;gap:14px;}
-  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
-  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px;}
-
-  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease;}
-  [data-reveal].is-visible{opacity:1;transform:translateY(0);}
-
-  /* quote / contact section (at bottom) */
-  .action{background:var(--bg-soft);}
-  .action__head{max-width:620px;margin:0 auto 40px;text-align:center;}
-  .action__head h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:14px 0 14px;}
-  .action__head p{color:var(--ink-soft);font-size:1.1rem;}
-
-  .action-card{padding:36px;max-width:820px;margin:0 auto 28px;}
-  fieldset.service-picker{border:none;margin:0;padding:0;}
-  .action-divider{border:none;border-top:1px solid var(--border);margin:28px 0;}
-  .picker-label{font-weight:700;font-size:1rem;margin-bottom:16px;display:block;}
-  .picker-label .hint{font-weight:400;color:var(--ink-faint);font-size:0.9rem;}
-
-  .service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;}
-  .service-checkbox{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
-  .service-tile{
-    display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
-    padding:22px 14px;border-radius:18px;border:1.5px solid var(--border-strong);
-    background:var(--surface-solid);cursor:pointer;position:relative;
-    transition:border-color 0.2s ease,background 0.2s ease,transform 0.2s ease,box-shadow 0.2s ease;
-    min-height:120px;justify-content:center;user-select:none;
-    box-shadow:0 4px 12px rgba(21,26,46,0.1),0 1px 3px rgba(21,26,46,0.08);
-  }
-  [data-theme="dark"] .service-tile{box-shadow:0 4px 14px rgba(0,0,0,0.3),0 1px 3px rgba(0,0,0,0.2);}
-  .service-tile:hover{transform:translateY(-5px) scale(1.025);box-shadow:var(--shadow);}
-  .service-tile:active{transform:translateY(-1px) scale(0.98);transition-duration:0.08s;}
-  .service-checkbox:focus-visible + .service-tile{outline:3px solid var(--sun);outline-offset:2px;}
-  .service-checkbox:checked + .service-tile{
-    border-color:var(--sky);background:rgba(58,90,217,0.12);
-    box-shadow:0 0 0 3px rgba(58,90,217,0.22),var(--shadow);
-  }
-  .service-tile__icon-wrap{
-    width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
-    transition:transform 0.2s ease;
-  }
-  .service-tile:hover .service-tile__icon-wrap{transform:scale(1.08);}
-  .service-tile__icon-wrap--sky{background:rgba(58,90,217,0.16);color:var(--sky);}
-  .service-tile__icon-wrap--coral{background:rgba(255,107,87,0.16);color:var(--coral);}
-  .service-tile__icon-wrap--sun{background:rgba(232,169,61,0.2);color:var(--sun);}
-  .service-tile__icon{width:23px;height:23px;color:inherit;}
-  .service-tile__label{font-size:0.92rem;font-weight:600;}
-  .service-tile__check{
-    position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;
-    background:var(--sky);display:flex;align-items:center;justify-content:center;
-    opacity:0;transform:scale(0.5);transition:opacity 0.2s ease,transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
-  }
-  .service-tile__check svg{width:12px;height:12px;color:#08123a;}
-  .service-checkbox:checked + .service-tile .service-tile__check{opacity:1;transform:scale(1);}
-  .service-tile__hint{
-    position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;
-    border:1.5px dashed var(--border-strong);display:flex;align-items:center;justify-content:center;
-    color:var(--ink-faint);opacity:0.6;
-    transition:opacity 0.2s ease,border-color 0.2s ease,color 0.2s ease;
-  }
-  .service-tile__hint svg{width:10px;height:10px;}
-  .service-tile:hover .service-tile__hint{opacity:1;border-color:var(--sky);color:var(--sky);}
-  .service-checkbox:checked + .service-tile .service-tile__hint{opacity:0;}
-  .selected-summary{font-size:0.92rem;color:var(--ink-faint);margin-top:16px;text-align:center;}
-
-  .contact-form{padding:0;}
-  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
-  .field label{font-size:0.9rem;font-weight:600;color:var(--ink);}
-  .field label .opt{font-weight:400;color:var(--ink-faint);}
-  .field input,.field textarea{
-    border:1.5px solid var(--border-strong);border-radius:10px;padding:11px 13px;
-    font-family:'Inter',sans-serif;font-size:0.95rem;background:var(--surface-solid);color:var(--ink);
-    transition:border-color 0.18s ease;
-  }
-  .field input:focus,.field textarea:focus{outline:none;border-color:var(--sky);}
-  .field textarea{resize:vertical;min-height:90px;}
-
-  .form-status{margin-top:13px;font-size:0.9rem;display:none;}
-  .form-status.is-success{display:block;color:#1f8a55;}
-  .form-status.is-error{display:block;color:var(--coral);}
-
-  .trust-strip{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px;}
-  .trust-chip{
-    display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
-    background:var(--surface);border:1px solid var(--border);font-size:0.92rem;color:var(--ink-soft);
-  }
-  .trust-chip svg{width:15px;height:15px;color:var(--sky);flex-shrink:0;}
-
-  .section-head{max-width:560px;margin-bottom:40px;}
-  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
-  .section-head h2{font-size:clamp(1.8rem,3.2vw,2.3rem);margin:12px 0 12px;}
-  .section-head p{color:var(--ink-soft);}
-
-  /* services */
-  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;}
-  .svc-card{padding:30px 28px;display:flex;flex-direction:column;gap:16px;}
-  .svc-card__head{display:flex;align-items:center;gap:14px;}
-  .svc-card__icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-  .svc-card__icon svg{width:24px;height:24px;color:inherit;}
-  .svc-card__icon--sky{background:rgba(58,90,217,0.16);color:var(--sky);}
-  .svc-card__icon--coral{background:rgba(255,107,87,0.16);color:var(--coral);}
-  .svc-card__icon--sun{background:rgba(232,169,61,0.2);color:var(--sun);}
-  .svc-card h3{font-size:1.12rem;}
-  .svc-card__intro{font-size:1rem;color:var(--ink-soft);margin-top:-4px;}
-  .svc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
-  .svc-list li{display:flex;align-items:flex-start;gap:10px;font-size:0.95rem;color:var(--ink-soft);line-height:1.55;}
-  .svc-list li svg{width:16px;height:16px;color:var(--sky);flex-shrink:0;margin-top:3px;}
-  .services-foot{text-align:center;margin-top:36px;}
-  .services-foot .btn{margin:4px 5px;}
-  .services-foot p{color:var(--ink-soft);font-size:0.95rem;margin-bottom:18px;}
-
-  .ai-training-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
-
-  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-  .why-card{padding:26px;}
-  .why-card svg{width:22px;height:22px;color:var(--sky);margin-bottom:14px;}
-  .why-card h3{font-size:1.1rem;margin-bottom:8px;}
-  .why-card p{font-size:1rem;color:var(--ink-soft);}
-
-  .faq-list{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto;}
-  .faq-item{padding:6px 26px;}
-  .faq-item summary{
-    cursor:pointer;font-weight:600;font-size:1rem;padding:16px 0;list-style:none;
-    display:flex;justify-content:space-between;align-items:center;gap:12px;
-  }
-  .faq-item summary::-webkit-details-marker{display:none;}
-  .faq-item summary .chev{width:18px;height:18px;color:var(--sky);flex-shrink:0;transition:transform 0.2s ease;}
-  .faq-item[open] summary .chev{transform:rotate(180deg);}
-  .faq-item p{padding-bottom:18px;color:var(--ink-soft);font-size:1rem;max-width:640px;}
-
-  .site-footer{padding:36px 0 90px;border-top:1px solid var(--border);}
-  .site-footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
-  .site-footer p{font-size:0.92rem;color:var(--ink-faint);}
-  .site-version{font-family:'JetBrains Mono',monospace;font-size:0.78rem;opacity:0.6;}
-  .footer-wa{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--wa-green-dark);}
-  [data-theme="dark"] .footer-wa{color:var(--wa-green);}
-  .footer-wa svg{width:17px;height:17px;}
-
-  .sticky-cta{
-    position:fixed;bottom:22px;right:22px;z-index:55;
-    opacity:0;transform:translateY(16px);pointer-events:none;
-    transition:opacity 0.25s ease,transform 0.25s ease;
-  }
-  .sticky-cta.is-visible{opacity:1;transform:translateY(0);pointer-events:auto;}
-  .sticky-cta .btn{box-shadow:0 14px 30px rgba(21,26,46,0.3);}
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    [data-reveal],.service-tile,.btn{transition:none !important;}
-    [data-reveal]{opacity:1 !important;transform:none !important;}
-    .btn--pulse{animation:none !important;}
-  }
-
-  @media (max-width:1100px){
-    .why-grid{grid-template-columns:1fr 1fr;}
-    .nav-links{
-      position:absolute;top:100%;left:0;right:0;background:var(--surface-solid);
-      flex-direction:column;padding:18px 20px;gap:18px;border-bottom:1px solid var(--border);display:none;
-    }
-    .nav-links.is-open{display:flex;}
-    .nav-toggle{display:block;}
-    .nav-right .btn--ghost{display:none;}
-  }
-  @media (max-width:600px){
-    section{padding:52px 0;}
-    .action{padding-top:32px;}
-    .action-card{padding:20px;}
-    .why-grid{grid-template-columns:1fr;}
-    .sticky-cta{right:16px;bottom:16px;}
-    .sticky-cta .btn span{display:none;}
-    .sticky-cta .btn{padding:14px;border-radius:50%;}
-    .site-footer .container{flex-direction:column;align-items:flex-start;}
-    .logo-img{height:46px;}
-    .nav-right{gap:10px;}
-    .lang-picker__globe{display:none;}
-    .lang-select{padding:0 26px 0 12px;font-size:0.92rem;height:38px;}
-    .lang-select{max-width:104px;}
-    /* palette picker collapses to an icon (swatch + arrow); the native
-       dropdown still lists full palette names on tap */
-    .palette-select{width:56px;padding:0 22px 0 30px;height:38px;font-size:0;color:transparent;}
-    .palette-select option{font-size:0.95rem;color:var(--ink);}
-  }
-
-  /* Noto Sans for Indic script languages */
-  :lang(hi),:lang(mr),:lang(gu),:lang(pa),:lang(ta),:lang(te),:lang(ml){
-    font-family:'Noto Sans',system-ui,sans-serif;
-  }
-  .recaptcha-row{display:flex;justify-content:center;margin-top:24px;margin-bottom:24px;}
-  .recaptcha-row .g-recaptcha{transform-origin:center;}
-  /* reCAPTCHA challenge popup — scale down on small screens */
-  body > div[style*="z-index: 2000000000"] > div,
-  body > div[style*="z-index:2000000000"] > div{
-    transform:scale(0.82);
-    transform-origin:center top;
-    max-width:90vw;
-  }
-
-  /* field error states */
-  .field__error{display:none;font-size:0.85rem;color:var(--coral);}
-  .field.is-invalid .field__error{display:block;}
-  .field.is-invalid input,.field.is-invalid textarea{border-color:var(--coral);}
-
-  /* about section */
-  .about-inner{display:flex;gap:40px;align-items:center;padding:40px;}
-  .about-photo-col{flex-shrink:0;}
-  .about-photo-frame{
-    width:clamp(160px,22vw,200px);height:clamp(160px,22vw,200px);
-    border-radius:50%;overflow:hidden;
-    border:3px solid var(--sky);
-    box-shadow:0 0 0 6px rgba(58,90,217,0.14);
-  }
-  [data-theme="dark"] .about-photo-frame{
-    box-shadow:0 0 0 6px rgba(138,164,255,0.2),0 0 28px rgba(138,164,255,0.2);
-  }
-  .about-photo{width:100%;height:100%;object-fit:cover;display:block;}
-  .about-name{font-size:clamp(1.5rem,3vw,2rem);margin:10px 0 4px;}
-  .about-role{color:var(--sky);font-weight:600;font-size:0.97rem;margin-bottom:14px;}
-  .about-bio{color:var(--ink-soft);font-size:1rem;line-height:1.7;}
-  @media(max-width:640px){
-    .about-inner{flex-direction:column;align-items:center;text-align:center;padding:24px 20px;gap:24px;}
-  }
-
-  /* secondary (sky-blue) button */
-  .btn--secondary{background:var(--sky);color:#ffffff;box-shadow:0 10px 24px rgba(58,90,217,0.28);}
-  .btn--secondary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(58,90,217,0.45);}
-  [data-theme="dark"] .btn--secondary{color:#080b16;box-shadow:0 10px 24px rgba(138,164,255,0.22);}
-  [data-theme="dark"] .btn--secondary:hover{box-shadow:0 14px 30px rgba(138,164,255,0.38);}
-
-  /* form dual-CTA row */
-  .form-cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
-
-  /* hero section */
-  .hero{padding:80px 0 56px;text-align:center;}
-  .hero-inner{max-width:720px;margin:0 auto;}
-  .hero-inner h1{font-size:clamp(2.3rem,5.5vw,3.4rem);margin:12px 0 18px;}
-  .hero-tagline{color:var(--ink-soft);font-size:1.1rem;max-width:560px;margin:0 auto 34px;}
-  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-  @media(max-width:600px){.hero{padding:52px 0 36px;}.hero-ctas{flex-direction:column;align-items:center;}}
-
-  /* service card: "learn more" / "enquire" links */
-  .svc-card__footer{margin-top:auto;padding-top:12px;display:flex;gap:12px;align-items:center;}
-  .svc-card__link{display:inline-flex;align-items:center;gap:5px;font-size:0.88rem;font-weight:600;color:var(--sky);transition:gap 0.18s ease;}
-  .svc-card__link:hover{gap:8px;}
-  .svc-card__link svg{width:14px;height:14px;}
-
-  /* social / aijoeys sections — reuse ai-training-grid */
-  .social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
-  .aijoeys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
-
-  /* alt-bg section tint */
-  .section--alt{background:var(--bg-soft);}
-  /* AIJoeys promo banner */
-  .aijoeys-promo{padding:6px 0 30px;}
-  .promo-card{display:flex;align-items:center;gap:30px;padding:28px 34px;position:relative;overflow:hidden;}
-  .promo-card::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(420px 220px at 10% 0%,rgba(232,169,61,0.16),transparent 60%),
-               radial-gradient(460px 240px at 96% 100%,rgba(58,90,217,0.14),transparent 60%);}
-  .promo-card > *{position:relative;}
-  .promo-art{flex:0 0 150px;}
-  .promo-art svg{width:100%;height:auto;display:block;}
-  .promo-badge{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;
-    font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;color:var(--sun);
-    background:color-mix(in srgb,var(--sun) 12%,transparent);border:1px solid color-mix(in srgb,var(--sun) 40%,transparent);
-    border-radius:999px;padding:5px 12px;}
-  .promo-text{flex:1;min-width:0;}
-  .promo-text h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:12px 0 4px;}
-  .promo-tagline{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.02rem;color:var(--ink);}
-  .promo-desc{color:var(--ink-soft);font-size:0.95rem;margin-top:7px;max-width:46ch;}
-  .promo-ctas{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;}
-  .promo-qr{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;}
-  .promo-qr svg.qr{width:124px;height:124px;border-radius:10px;border:1px solid var(--border);display:block;}
-  .promo-qr .qr-label{font-family:'JetBrains Mono',monospace;font-size:0.66rem;letter-spacing:0.12em;
-    text-transform:uppercase;color:var(--ink-faint);}
-  @keyframes joey-hop{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-8px)}40%{transform:translateY(-2px)}}
-  .promo-art .joey-fig{animation:joey-hop 3s ease-in-out infinite;transform-origin:50% 100%;}
-  @keyframes spark-tw{0%,100%{opacity:0.3;transform:scale(0.72)}50%{opacity:1;transform:scale(1.18)}}
-  .promo-art .spark{animation:spark-tw 2.1s ease-in-out infinite;transform-origin:center;transform-box:fill-box;}
-  .promo-art .spark--2{animation-delay:0.7s;}
-  .promo-art .spark--3{animation-delay:1.4s;}
-  @media (max-width:840px){
-    .promo-card{flex-direction:column;text-align:center;gap:18px;padding:26px 22px;}
-    .promo-art{flex-basis:auto;width:128px;}
-    .promo-art--lg{flex-basis:auto;width:160px;}
-    .promo-ctas{justify-content:center;}
-    .promo-desc{margin-left:auto;margin-right:auto;}
-  }
-  @media (max-width:600px){.aijoeys-promo .promo-qr{display:none;}}
-  @media (prefers-reduced-motion:reduce){.promo-art .joey-fig,.promo-art .lion-fig,.promo-art .ai-float,.promo-art .spark{animation:none;}}
-  @keyframes lion-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .promo-art .lion-fig{animation:lion-bob 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
-  @keyframes ai-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-  .promo-art .ai-float{animation:ai-float 3.6s ease-in-out infinite;animation-delay:0.9s;transform-box:fill-box;transform-origin:center;}
-  .promo-art--lg{flex:0 0 190px;}
-
-  /* promo product slider */
-  .promo-slider{position:relative;}
-  .promo-viewport{overflow:hidden;border-radius:22px;}
-  .promo-track{display:flex;transition:transform 0.5s ease;}
-  .promo-slide{flex:0 0 100%;min-width:0;display:flex;}
-  .promo-slide .promo-card{flex:1;}
-  .promo-dots{display:flex;justify-content:center;gap:9px;margin-top:14px;}
-  .promo-dot{width:9px;height:9px;padding:0;border:none;border-radius:999px;background:var(--border-strong);cursor:pointer;transition:width 0.25s ease,background 0.25s ease;}
-  .promo-dot.is-active{width:24px;background:var(--sky);}
-  .promo-dot:focus-visible{outline:3px solid var(--sun);outline-offset:2px;}
-  @media (prefers-reduced-motion:reduce){.promo-track{transition:none;}}
-
-  /* single-product section (AIJoeys / AIShers): card + register panel */
-  .product-layout{display:grid;grid-template-columns:1fr;gap:22px;align-items:stretch;max-width:940px;margin:28px auto 0;}
-  .product-register{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:28px 24px;}
-  .product-register__cta{display:flex;flex-direction:column;gap:10px;width:100%;max-width:290px;}
-  .product-register__cta .btn{justify-content:center;}
-  @media (min-width:760px){.product-layout{grid-template-columns:1.05fr 0.95fr;}}
-
-  /* Section share links */
-  .section-share{display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:600;color:var(--ink-faint);background:var(--surface-solid);border:1px solid var(--border);border-radius:999px;padding:4px 12px;cursor:pointer;transition:color 0.18s,border-color 0.18s;text-decoration:none;vertical-align:middle;margin-top:12px;}
-  .section-share svg{width:13px;height:13px;flex-shrink:0;}
-  .section-share:hover{color:var(--sky);border-color:var(--sky);}
-  .section-share.copied{color:#1f8a55;border-color:#1f8a55;}
-</style>
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-</head>
-<body data-theme="light">
-
-<noscript>
-  <style>body > main,.sticky-cta{display:none!important}</style>
-  <div style="text-align:center;padding:64px 20px;font-family:sans-serif;color:#151a2e">
-    <p style="margin-bottom:20px;font-size:1.1rem">Please enable JavaScript to use this site, or contact us directly.</p>
-    <a href="https://wa.me/61414491510" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;font-family:sans-serif">Contact on WhatsApp</a>
-  </div>
-</noscript>
-
-<header class="site-header">
-  <div class="nav-wrap">
-    <a href="#top" class="logo" aria-label="Kloudbiz home">
-      <svg class="logo-img" viewBox="0 0 380 190" fill="currentColor" role="img" aria-label="Kloudbiz" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M38.9 41.3L68.4 41.3L68.3 42.4L65 42.4L60.8 44.6L57.9 50.8L57.9 125.8L60.8 131.9L65 134.1L68.3 134.1L68.3 135.4L38.9 135.3L39 134.1L45.5 132.6L49.1 127.3L49.1 49.3L45.5 43.9L38.9 41.5ZM89.6 41.3L118 41.1L118.1 42L111 43.1L104.5 46.9L71.6 85L125.5 141.6L141.8 151.9L151 154.9L160 155.6L160 157.1L151 158.4L139.5 157.1L130.8 154.1L120.8 148.4L104.4 133.5L62.4 88.8L94.6 48L94.4 43.5L89.6 41.5ZM310.1 69.8L346.4 77.8L321.4 75.5L329.8 83.6L301.5 78.6L309.8 87.4L264.4 79.8L298 80.6L291.8 73.9L318.9 78.3L310.3 69.9ZM308.4 97.5L312 97.6L314.6 100.5L314.6 103.8L311.5 106.9L307.8 106.6L305.1 103.5L305.6 99.8L308.3 97.6ZM255.1 98L255.9 143.3L247.5 143.4L247.3 140.9L239.5 143.9L230.3 141.9L225.1 137.5L222.1 131.5L221.6 125.5L223.6 119L228 113.9L234 110.9L241.5 110.6L247.3 112.9L247.4 99.8L255 98.1ZM131.4 99.8L140.4 99.8L140.3 143.4L131.4 143.3L131.4 100ZM263.1 99.8L287.3 99.9L293.3 102.1L296.4 105L298.4 109.3L298.4 113.8L296.6 117.8L293.4 121L298.9 126L299.9 133.3L295.3 140.4L287 143.4L263.1 143.3L263.1 100ZM272.5 107.1L272.5 117.6L284 117.6L289.1 114.5L289.1 110.3L286.3 107.6L272.8 107.1ZM162.9 110.3L168.8 110.9L174.3 113.6L178.6 118.5L180.9 124.8L180.4 132L176.9 138.3L170.3 142.9L164 144.1L157 142.9L152.3 140.1L147.4 133.5L146.1 127.8L147.4 120.8L150.1 116.3L157 111.4L162.8 110.4ZM71.6 110.8L73.8 111.1L75 113.1L77.8 112.9L79.5 115.6L81.5 115.9L82.9 118.3L82.4 120L77.3 123.4L67.8 123.4L65.8 120.9L62.5 120.9L61.6 117L64.8 115.6L66 113.1L69.3 112.9L71.5 110.9ZM185.9 111L194.4 111L194.6 131.8L197.3 135.6L199.8 136.6L204.5 136.1L207.9 133.5L207.9 111L216.6 111L216.5 143.4L208 143.4L207.8 140.9L203.5 143.4L196 143.9L188.9 139.8L185.9 132.5L185.9 111.3ZM305.6 111L314.1 111L314 143.4L305.6 143.3L305.6 111.3ZM319.4 111L346.6 111L346.6 117L330.4 136L346.8 136.1L346.8 143.4L319.1 143.3L319.1 137.5L335.4 118.3L319.5 118.1L319.4 111.3ZM162.8 117.6L156.6 121L154.9 124.5L154.6 128.8L158 134.6L164.5 136.6L170.1 133.8L172.6 126.3L169.8 120.1L163 117.6ZM238.5 117.6L234.3 119.1L231.6 121.8L230.1 128.5L231.9 132.8L235.3 135.6L242 136.4L247.4 133.3L247.4 120.8L243.8 118.4L238.8 117.6ZM272.3 124.6L272.3 135.9L285.5 135.9L288.8 134.6L290.6 132.3L290.6 128.3L288 125.4L272.5 124.6Z"/></svg>
-    </a>
-    <nav>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#services" data-i18n="nav_services">Services</a></li>
-        <li><a href="#social-media" data-i18n="nav_social">Social &amp; Sales</a></li>
-        <li><a href="#ai-training" data-i18n="nav_ai_training">AI Training</a></li>
-        <li><a href="#aijoeys" data-i18n="nav_aijoeys">AIJoeys</a></li>
-        <li><a href="#aishers" data-i18n="nav_aishers">AIShers</a></li>
-        <li><a href="#why" data-i18n="nav_why">Why us</a></li>
-        <li><a href="#about" data-i18n="nav_about">About</a></li>
-        <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
-      </ul>
-    </nav>
-    <div class="nav-right">
-      <label class="lang-picker">
-        <span class="sr-only" data-i18n="lang_label">Language</span>
-        <svg class="lang-picker__globe" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" stroke="currentColor" stroke-width="1.6"/></svg>
-        <select class="lang-select" id="lang-select">
-          <option value="en">English</option>
-          <option value="mr">मराठी</option>
-          <option value="hi">हिंदी</option>
-          <option value="gu">ગુજરાતી</option>
-          <option value="pa">ਪੰਜਾਬੀ</option>
-          <option value="ta">தமிழ்</option>
-          <option value="te">తెలుగు</option>
-          <option value="ml">മലയാളം</option>
-        </select>
-      </label>
-      <label class="palette-picker">
-        <span class="sr-only" data-i18n="palette_label">Colour theme</span>
-        <span class="palette-picker__swatch" aria-hidden="true"></span>
-        <select class="palette-select" id="palette-select" aria-label="Colour theme">
-          <option value="clean-slate">Clean Slate</option>
-          <option value="forest-calm">Forest Calm</option>
-          <option value="warm-editorial">Warm Editorial</option>
-          <option value="berry-pop">Berry Pop</option>
-          <option value="mono-pro">Mono Pro</option>
-          <option value="ocean-teal">Ocean Teal</option>
-        </select>
-      </label>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 1010.5 10.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      </button>
-      <a href="#quote" class="btn btn--ghost" data-i18n="nav_quote">Free Consultation</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main>
-
-  <section class="hero" id="top">
-    <div class="container">
-      <div class="hero-inner" data-reveal>
-        <p class="eyebrow" data-i18n="hero_eyebrow">Power your business with AI &amp; Cloud!</p>
-        <h1 data-i18n="hero_tagline">Everything your business needs to grow online.</h1>
-        <p class="hero-tagline" data-i18n="hero_sub">From websites and apps to AI training, social media, and digital content — we build it, launch it, and support it.</p>
-        <div class="hero-ctas">
-          <a href="#quote" class="btn btn--primary btn--lg">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.6L4 20l1-4.4A8.5 8.5 0 1121 11.5z" stroke="currentColor" stroke-width="1.8"/></svg>
-            <span data-i18n="nav_quote">Free Consultation</span>
-          </a>
-          <a href="#services" class="btn btn--ghost btn--lg" data-i18n="hero_explore">Explore Services</a>
-        </div>
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf8f2" />
+    <meta
+      name="description"
+      content="AFL-first sponsor exposure analysis and full-video digital valuation for sports clubs."
+    />
+    <title>Sports sponsorship intelligence | KloudBiz</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="index.html" aria-label="KloudBiz home"
+          >KloudBiz<span>.</span></a
+        ><button class="menu" aria-expanded="false" aria-controls="nav">
+          Menu <span>☰</span>
+        </button>
+        <nav id="nav" aria-label="Main navigation">
+          <a href="index.html" aria-current="page">Overview</a
+          ><a href="analysis.html">Our analysis</a
+          ><a href="sports.html">Sports</a><a href="about.html">About us</a
+          ><a class="contactlink" href="contact.html"
+            >Get in touch
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </nav>
       </div>
-      <div class="trust-strip" data-reveal>
-        <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust_1">Direct contact, no account managers</span></span>
-        <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust_2">Design, build &amp; hosting in one place</span></span>
-        <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust_3">Melbourne based, clients Australia-wide</span></span>
-      </div>
-    </div>
-  </section>
-
-  <section class="aijoeys-promo" id="aijoeys-promo">
-    <div class="container">
-      <div class="promo-slider" id="promo-slider" data-reveal>
-      <div class="promo-viewport">
-      <div class="promo-track">
-      <div class="promo-slide" role="group" aria-roledescription="slide" aria-label="AIJoeys">
-        <div class="promo-card glass">
-        <div class="promo-art" aria-hidden="true">
-          <svg viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A friendly joey kangaroo learning with AI">
-          <path class="spark" d="M62 60l3.2 8.3 8.3 3.2-8.3 3.2-3.2 8.3-3.2-8.3-8.3-3.2 8.3-3.2z" fill="var(--sun)"/>
-          <path class="spark spark--2" d="M360 90l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="var(--sky)"/>
-          <path class="spark spark--3" d="M345 300l2.2 5.6 5.6 2.2-5.6 2.2-2.2 5.6-2.2-5.6-5.6-2.2 5.6-2.2z" fill="var(--coral)"/>
-          <g class="joey-fig">
-          <ellipse cx="212" cy="366" rx="148" ry="14" fill="var(--sky)" opacity="0.12"/>
-          <path d="M288 322 Q382 332 396 262 Q401 237 386 234 Q371 232 366 252 Q356 298 284 296 Z" fill="#e8944a"/>
-          <ellipse cx="165" cy="38" rx="17" ry="40" fill="#f2a35c" transform="rotate(-18 165 38)"/>
-          <ellipse cx="259" cy="38" rx="17" ry="40" fill="#f2a35c" transform="rotate(18 259 38)"/>
-          <ellipse cx="166" cy="44" rx="9" ry="26" fill="#ffd9ac" transform="rotate(-18 166 44)"/>
-          <ellipse cx="258" cy="44" rx="9" ry="26" fill="#ffd9ac" transform="rotate(18 258 44)"/>
-          <path d="M212 122 C 302 122 322 222 302 292 C 287 342 137 342 122 292 C 102 222 122 122 212 122 Z" fill="#f2a35c"/>
-          <ellipse cx="212" cy="262" rx="62" ry="68" fill="#ffd9ac"/>
-          <path d="M158 268 Q212 302 266 268" fill="none" stroke="#e8944a" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="150" cy="344" rx="56" ry="17" fill="#e8944a"/>
-          <ellipse cx="274" cy="344" rx="56" ry="17" fill="#f2a35c"/>
-          <rect x="158" y="192" width="108" height="76" rx="9" fill="var(--sky)"/>
-          <rect x="166" y="200" width="92" height="60" rx="5" fill="#ffffff"/>
-          <text x="212" y="228" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="21" fill="#151a2e">1 + 2 = 3</text>
-          <text x="212" y="251" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="15" fill="#3a5ad9">A B C</text>
-          <ellipse cx="156" cy="238" rx="14" ry="27" fill="#f2a35c" transform="rotate(22 156 238)"/>
-          <ellipse cx="268" cy="238" rx="14" ry="27" fill="#f2a35c" transform="rotate(-22 268 238)"/>
-          <circle cx="212" cy="96" r="58" fill="#f2a35c"/>
-          <ellipse cx="212" cy="114" rx="30" ry="21" fill="#ffd9ac"/>
-          <ellipse cx="212" cy="103" rx="9" ry="6" fill="#5a4632"/>
-          <path d="M200 118 Q212 128 224 118" stroke="#5a4632" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <circle cx="190" cy="86" r="7.5" fill="#151a2e"/>
-          <circle cx="234" cy="86" r="7.5" fill="#151a2e"/>
-          <circle cx="192.5" cy="83.5" r="2.6" fill="#ffffff"/>
-          <circle cx="236.5" cy="83.5" r="2.6" fill="#ffffff"/>
-          <circle cx="172" cy="104" r="9" fill="#ff9684" opacity="0.5"/>
-          <circle cx="252" cy="104" r="9" fill="#ff9684" opacity="0.5"/>
-          </g>
-          <path class="spark" d="M285 14l4 10.4 10.4 4-10.4 4-4 10.4-4-10.4-10.4-4 10.4-4z" fill="var(--sky)"/>
-        </svg>
-        </div>
-        <div class="promo-text">
-          <span class="promo-badge">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:13px;height:13px" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" stroke="currentColor" stroke-width="1.8"/></svg>
-            <span data-i18n="promo_eyebrow">Our newest product</span>
-          </span>
-          <h2>AIJoeys</h2>
-          <p class="promo-tagline" data-i18n="promo_tagline">Where AI meets learning for your young ones</p>
-          <p class="promo-desc" data-i18n="promo_desc">Play-based AI learning for ages 4–8, coming soon to community centres near you.</p>
-          <div class="promo-ctas">
-            <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSf3ksWtRByd3KIH6SCPoIChasOqXwxjwuT9wD25QdoK97YyZA/viewform?usp=header" target="_blank" rel="noopener"><span data-i18n="register_here">Register here</span></a>
-            <a class="btn btn--ghost" href="#aijoeys" data-i18n="svc_learnmore">Learn more</a>
+    </header>
+    <main id="main">
+      <div class="wrap hero">
+        <div>
+          <div class="eyebrow"><i></i>Sports sponsorship intelligence</div>
+          <h1>Every frame.<br />Every sponsor.<br /><em>Measured.</em></h1>
+          <p>
+            We analyse AFL match footage to show clubs where sponsors appear,
+            how long they’re seen and what that exposure is worth.
+          </p>
+          <div class="actions">
+            <a class="btn" href="analysis.html"
+              >Explore our analysis<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h15m-6-6 6 6-6 6" /></svg></a
+            ><a class="btn secondary" href="contact.html"
+              >Talk to us<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h15m-6-6 6 6-6 6" /></svg
+            ></a>
           </div>
         </div>
-        <div class="promo-qr">
-          <svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 53" shape-rendering="crispEdges" role="img" aria-label="QR code — scan to register your interest"><path fill="#ffffff" d="M0 0h53v53H0z"/><path stroke="#151a2e" d="M4 4.5h7M13 4.5h3M18 4.5h1M21 4.5h3M25 4.5h2M29 4.5h1M33 4.5h5M40 4.5h1M42 4.5h7M4 5.5h1M10 5.5h1M13 5.5h2M17 5.5h1M19 5.5h1M22 5.5h3M27 5.5h2M30 5.5h2M35 5.5h1M39 5.5h1M42 5.5h1M48 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M12 6.5h3M17 6.5h6M27 6.5h1M29 6.5h2M32 6.5h1M36 6.5h2M39 6.5h1M42 6.5h1M44 6.5h3M48 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M12 7.5h1M14 7.5h1M16 7.5h2M22 7.5h4M27 7.5h1M30 7.5h1M33 7.5h1M35 7.5h1M39 7.5h2M42 7.5h1M44 7.5h3M48 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M12 8.5h2M17 8.5h1M19 8.5h1M23 8.5h13M38 8.5h3M42 8.5h1M44 8.5h3M48 8.5h1M4 9.5h1M10 9.5h1M12 9.5h2M15 9.5h1M18 9.5h2M22 9.5h1M24 9.5h1M28 9.5h1M31 9.5h1M33 9.5h1M35 9.5h1M42 9.5h1M48 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h1M28 10.5h1M30 10.5h1M32 10.5h1M34 10.5h1M36 10.5h1M38 10.5h1M40 10.5h1M42 10.5h7M12 11.5h5M18 11.5h7M28 11.5h5M35 11.5h2M39 11.5h2M4 12.5h1M6 12.5h5M13 12.5h4M19 12.5h2M22 12.5h1M24 12.5h5M30 12.5h2M33 12.5h2M37 12.5h1M39 12.5h1M42 12.5h5M4 13.5h2M11 13.5h1M14 13.5h1M17 13.5h1M20 13.5h5M28 13.5h2M33 13.5h2M39 13.5h2M44 13.5h2M47 13.5h2M5 14.5h3M10 14.5h3M16 14.5h2M19 14.5h1M22 14.5h1M26 14.5h2M30 14.5h1M33 14.5h1M35 14.5h1M37 14.5h3M41 14.5h3M45 14.5h1M47 14.5h1M4 15.5h1M9 15.5h1M13 15.5h2M16 15.5h1M18 15.5h1M21 15.5h1M23 15.5h2M30 15.5h2M34 15.5h1M36 15.5h2M39 15.5h3M44 15.5h3M4 16.5h3M10 16.5h2M16 16.5h3M20 16.5h1M22 16.5h1M24 16.5h1M27 16.5h1M29 16.5h1M31 16.5h1M33 16.5h3M39 16.5h2M42 16.5h1M48 16.5h1M5 17.5h1M8 17.5h2M17 17.5h2M20 17.5h1M23 17.5h3M27 17.5h1M29 17.5h1M31 17.5h1M33 17.5h4M39 17.5h3M44 17.5h1M46 17.5h1M48 17.5h1M10 18.5h1M12 18.5h2M15 18.5h1M20 18.5h1M22 18.5h1M28 18.5h1M30 18.5h2M37 18.5h1M40 18.5h1M44 18.5h2M47 18.5h1M6 19.5h4M18 19.5h3M22 19.5h2M25 19.5h1M27 19.5h3M33 19.5h1M36 19.5h3M40 19.5h4M45 19.5h3M4 20.5h1M6 20.5h1M9 20.5h4M14 20.5h1M17 20.5h1M19 20.5h1M21 20.5h2M24 20.5h1M33 20.5h1M35 20.5h1M37 20.5h1M41 20.5h2M48 20.5h1M4 21.5h2M9 21.5h1M11 21.5h1M17 21.5h1M19 21.5h2M24 21.5h1M28 21.5h2M33 21.5h2M36 21.5h1M39 21.5h3M44 21.5h3M5 22.5h1M8 22.5h1M10 22.5h1M12 22.5h2M16 22.5h3M20 22.5h2M25 22.5h4M30 22.5h1M35 22.5h5M41 22.5h3M45 22.5h3M4 23.5h3M9 23.5h1M11 23.5h1M15 23.5h4M20 23.5h2M23 23.5h1M27 23.5h1M31 23.5h1M34 23.5h1M36 23.5h2M39 23.5h1M43 23.5h1M45 23.5h3M5 24.5h8M14 24.5h1M19 24.5h11M33 24.5h1M35 24.5h1M38 24.5h8M48 24.5h1M4 25.5h1M6 25.5h3M12 25.5h2M15 25.5h1M17 25.5h1M21 25.5h1M23 25.5h2M28 25.5h1M31 25.5h4M39 25.5h2M44 25.5h3M48 25.5h1M7 26.5h2M10 26.5h1M12 26.5h1M14 26.5h2M17 26.5h2M20 26.5h2M24 26.5h1M26 26.5h1M28 26.5h2M31 26.5h1M33 26.5h2M36 26.5h1M38 26.5h3M42 26.5h1M44 26.5h1M46 26.5h1M5 27.5h1M8 27.5h1M12 27.5h1M17 27.5h1M24 27.5h1M28 27.5h1M31 27.5h5M38 27.5h1M40 27.5h1M44 27.5h3M6 28.5h1M8 28.5h6M16 28.5h1M18 28.5h1M20 28.5h2M24 28.5h7M33 28.5h1M35 28.5h1M38 28.5h8M47 28.5h1M7 29.5h1M14 29.5h1M17 29.5h1M22 29.5h5M29 29.5h1M31 29.5h1M33 29.5h3M39 29.5h1M42 29.5h1M45 29.5h2M48 29.5h1M4 30.5h1M7 30.5h1M9 30.5h2M14 30.5h1M17 30.5h1M20 30.5h1M25 30.5h2M30 30.5h1M32 30.5h1M34 30.5h2M37 30.5h3M41 30.5h1M45 30.5h3M5 31.5h2M8 31.5h2M11 31.5h1M13 31.5h1M16 31.5h1M18 31.5h1M20 31.5h4M25 31.5h1M28 31.5h2M31 31.5h1M33 31.5h4M38 31.5h2M42 31.5h2M46 31.5h1M48 31.5h1M4 32.5h1M7 32.5h2M10 32.5h4M17 32.5h1M19 32.5h2M22 32.5h1M24 32.5h2M27 32.5h2M31 32.5h1M34 32.5h1M37 32.5h1M40 32.5h1M42 32.5h1M44 32.5h1M47 32.5h2M4 33.5h3M8 33.5h2M15 33.5h2M20 33.5h3M26 33.5h2M31 33.5h4M36 33.5h1M40 33.5h1M42 33.5h1M48 33.5h1M4 34.5h1M6 34.5h1M10 34.5h1M12 34.5h3M17 34.5h2M21 34.5h2M24 34.5h8M35 34.5h1M39 34.5h1M43 34.5h1M46 34.5h2M4 35.5h1M6 35.5h1M8 35.5h2M11 35.5h2M14 35.5h1M16 35.5h1M18 35.5h2M22 35.5h1M28 35.5h3M32 35.5h2M36 35.5h4M42 35.5h2M45 35.5h2M48 35.5h1M5 36.5h3M9 36.5h2M12 36.5h3M16 36.5h2M19 36.5h3M24 36.5h1M27 36.5h5M33 36.5h1M37 36.5h2M43 36.5h2M47 36.5h1M5 37.5h2M13 37.5h1M16 37.5h3M20 37.5h1M22 37.5h1M24 37.5h1M26 37.5h1M28 37.5h2M31 37.5h6M40 37.5h2M45 37.5h2M8 38.5h1M10 38.5h1M12 38.5h1M15 38.5h1M17 38.5h2M20 38.5h3M24 38.5h1M26 38.5h2M31 38.5h1M38 38.5h4M43 38.5h3M47 38.5h1M5 39.5h4M11 39.5h1M13 39.5h7M22 39.5h1M25 39.5h2M28 39.5h3M33 39.5h2M36 39.5h2M39 39.5h2M45 39.5h4M4 40.5h1M7 40.5h2M10 40.5h1M14 40.5h2M20 40.5h1M23 40.5h6M30 40.5h1M33 40.5h1M35 40.5h1M37 40.5h1M40 40.5h5M47 40.5h2M12 41.5h2M16 41.5h1M18 41.5h1M20 41.5h2M23 41.5h2M28 41.5h4M33 41.5h3M37 41.5h1M39 41.5h2M44 41.5h3M48 41.5h1M4 42.5h7M14 42.5h2M17 42.5h4M24 42.5h1M26 42.5h1M28 42.5h1M33 42.5h1M35 42.5h2M38 42.5h3M42 42.5h1M44 42.5h1M46 42.5h2M4 43.5h1M10 43.5h1M12 43.5h5M18 43.5h2M22 43.5h3M28 43.5h10M39 43.5h2M44 43.5h5M4 44.5h1M6 44.5h3M10 44.5h1M12 44.5h2M16 44.5h2M24 44.5h7M34 44.5h2M38 44.5h8M47 44.5h2M4 45.5h1M6 45.5h3M10 45.5h1M12 45.5h1M15 45.5h2M20 45.5h3M24 45.5h1M26 45.5h2M29 45.5h1M32 45.5h1M34 45.5h3M39 45.5h1M44 45.5h2M48 45.5h1M4 46.5h1M6 46.5h3M10 46.5h1M12 46.5h1M14 46.5h3M19 46.5h2M23 46.5h1M25 46.5h1M30 46.5h1M33 46.5h1M35 46.5h1M38 46.5h1M40 46.5h2M45 46.5h1M47 46.5h1M4 47.5h1M10 47.5h1M13 47.5h3M18 47.5h2M21 47.5h4M26 47.5h1M28 47.5h1M32 47.5h3M36 47.5h2M39 47.5h3M46 47.5h1M4 48.5h7M12 48.5h2M15 48.5h1M20 48.5h1M23 48.5h1M26 48.5h5M33 48.5h3M38 48.5h2M41 48.5h1M43 48.5h1M45 48.5h1M47 48.5h1"/></svg>
-          <span class="qr-label" data-i18n="promo_scan">Scan to register</span>
-        </div>
-        </div>
-      </div>
-      <div class="promo-slide" role="group" aria-roledescription="slide" aria-label="AIShers" aria-hidden="true">
-        <div class="promo-card glass">
-        <div class="promo-art promo-art--lg" aria-hidden="true">
-          <svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A lion with an AI symbol">
-          <path class="spark" d="M26 26l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--sun)"/>
-          <path class="spark spark--2" d="M226 96l2.6 6.8 6.8 2.6-6.8 2.6-2.6 6.8-2.6-6.8-6.8-2.6 6.8-2.6z" fill="var(--coral)"/>
-          <ellipse cx="112" cy="196" rx="92" ry="9" fill="var(--sky)" opacity="0.12"/>
-          <g class="lion-fig"><image href="public/flaticon-lion.png" x="14" y="26" width="180" height="180" transform="translate(208,0) scale(-1,1)"/></g>
-          <image class="ai-float" href="public/flaticon-ai.png" x="174" y="6" width="56" height="56"/>
-          </svg>
-        </div>
-        <div class="promo-text">
-          <span class="promo-badge">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:13px;height:13px" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" stroke="currentColor" stroke-width="1.8"/></svg>
-            <span data-i18n="promo_eyebrow">Our newest product</span>
-          </span>
-          <h2>AIShers</h2>
-          <p class="promo-tagline" data-i18n="aishers_promo_tagline">Where kids build real things with AI</p>
-          <p class="promo-desc" data-i18n="aishers_promo_desc">Coding, web and app building with AI for ages 8 and up.</p>
-          <div class="promo-ctas">
-            <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfcOlzXv77rJ-0B0rWmLFvYZgpm4zQUh2xBDJJPikmVmJExeg/viewform?usp=dialog" target="_blank" rel="noopener"><span data-i18n="register_here">Register here</span></a>
-            <a class="btn btn--ghost" href="#aishers" data-i18n="svc_learnmore">Learn more</a>
+        <figure class="monitor">
+          <div class="monitorhead">
+            <b><i></i> MATCH ANALYSIS</b><span>ILLUSTRATIVE FRAME</span>
           </div>
-        </div>
-        <div class="promo-qr">
-          <svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 53" shape-rendering="crispEdges" role="img" aria-label="QR code — scan to register for AIShers"><path fill="#ffffff" d="M0 0h53v53H0z"/><path stroke="#151a2e" d="M4 4.5h7M13 4.5h2M23 4.5h2M26 4.5h1M29 4.5h7M40 4.5h1M42 4.5h7M4 5.5h1M10 5.5h1M15 5.5h1M17 5.5h1M20 5.5h1M23 5.5h4M30 5.5h2M33 5.5h3M39 5.5h1M42 5.5h1M48 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M14 6.5h1M16 6.5h3M20 6.5h1M23 6.5h1M25 6.5h2M29 6.5h3M36 6.5h1M39 6.5h1M42 6.5h1M44 6.5h3M48 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M15 7.5h1M19 7.5h1M21 7.5h1M24 7.5h2M28 7.5h4M34 7.5h1M39 7.5h2M42 7.5h1M44 7.5h3M48 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M14 8.5h1M18 8.5h3M24 8.5h5M31 8.5h4M36 8.5h5M42 8.5h1M44 8.5h3M48 8.5h1M4 9.5h1M10 9.5h1M12 9.5h1M15 9.5h3M19 9.5h2M23 9.5h2M28 9.5h3M34 9.5h2M42 9.5h1M48 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h1M28 10.5h1M30 10.5h1M32 10.5h1M34 10.5h1M36 10.5h1M38 10.5h1M40 10.5h1M42 10.5h7M14 11.5h1M18 11.5h3M23 11.5h2M28 11.5h4M33 11.5h1M38 11.5h1M4 12.5h1M7 12.5h1M9 12.5h2M12 12.5h3M20 12.5h3M24 12.5h5M30 12.5h1M32 12.5h2M35 12.5h1M38 12.5h1M40 12.5h2M43 12.5h1M6 13.5h1M9 13.5h1M11 13.5h2M15 13.5h1M17 13.5h2M24 13.5h4M35 13.5h1M41 13.5h1M44 13.5h1M46 13.5h1M48 13.5h1M5 14.5h1M7 14.5h2M10 14.5h2M13 14.5h1M16 14.5h3M22 14.5h3M26 14.5h2M29 14.5h1M31 14.5h1M34 14.5h2M38 14.5h1M45 14.5h1M48 14.5h1M4 15.5h3M9 15.5h1M11 15.5h1M13 15.5h3M17 15.5h1M19 15.5h4M28 15.5h1M30 15.5h2M35 15.5h3M40 15.5h1M42 15.5h1M44 15.5h2M47 15.5h2M7 16.5h1M9 16.5h2M13 16.5h2M18 16.5h2M22 16.5h1M26 16.5h2M29 16.5h1M32 16.5h9M43 16.5h2M5 17.5h1M8 17.5h2M11 17.5h2M14 17.5h5M21 17.5h7M29 17.5h1M31 17.5h2M35 17.5h2M38 17.5h1M41 17.5h1M48 17.5h1M4 18.5h2M7 18.5h4M14 18.5h6M24 18.5h3M28 18.5h3M32 18.5h2M38 18.5h3M43 18.5h1M45 18.5h1M47 18.5h1M4 19.5h1M6 19.5h3M11 19.5h1M14 19.5h1M16 19.5h1M18 19.5h3M25 19.5h1M29 19.5h4M34 19.5h4M39 19.5h1M41 19.5h1M44 19.5h1M7 20.5h1M9 20.5h2M13 20.5h3M17 20.5h1M21 20.5h2M24 20.5h2M27 20.5h1M31 20.5h1M33 20.5h1M36 20.5h2M41 20.5h3M45 20.5h3M5 21.5h2M9 21.5h1M12 21.5h1M16 21.5h1M19 21.5h2M24 21.5h1M27 21.5h2M30 21.5h2M33 21.5h1M35 21.5h1M39 21.5h1M42 21.5h1M44 21.5h2M5 22.5h1M10 22.5h1M14 22.5h1M16 22.5h2M21 22.5h1M23 22.5h2M28 22.5h1M32 22.5h1M35 22.5h1M37 22.5h3M43 22.5h6M5 23.5h2M11 23.5h1M13 23.5h1M15 23.5h1M17 23.5h2M20 23.5h1M22 23.5h2M26 23.5h1M34 23.5h1M36 23.5h3M40 23.5h1M43 23.5h2M48 23.5h1M5 24.5h1M7 24.5h7M15 24.5h1M20 24.5h1M22 24.5h1M24 24.5h6M32 24.5h4M37 24.5h1M40 24.5h5M47 24.5h1M5 25.5h1M8 25.5h1M12 25.5h3M16 25.5h1M20 25.5h1M22 25.5h1M24 25.5h1M28 25.5h2M31 25.5h2M35 25.5h1M40 25.5h1M44 25.5h1M47 25.5h2M4 26.5h2M8 26.5h1M10 26.5h1M12 26.5h4M17 26.5h1M19 26.5h1M21 26.5h1M23 26.5h2M26 26.5h1M28 26.5h1M30 26.5h2M33 26.5h1M36 26.5h5M42 26.5h1M44 26.5h1M46 26.5h3M4 27.5h2M8 27.5h1M12 27.5h1M16 27.5h1M20 27.5h1M22 27.5h3M28 27.5h6M38 27.5h1M40 27.5h1M44 27.5h2M47 27.5h2M6 28.5h1M8 28.5h6M15 28.5h2M19 28.5h3M24 28.5h6M31 28.5h2M34 28.5h4M39 28.5h7M47 28.5h2M4 29.5h1M6 29.5h3M11 29.5h1M13 29.5h1M16 29.5h1M18 29.5h4M23 29.5h3M28 29.5h2M31 29.5h2M36 29.5h1M38 29.5h1M40 29.5h1M42 29.5h1M44 29.5h1M48 29.5h1M5 30.5h2M8 30.5h1M10 30.5h4M16 30.5h2M19 30.5h3M26 30.5h2M30 30.5h2M33 30.5h2M41 30.5h1M43 30.5h2M46 30.5h2M5 31.5h3M9 31.5h1M11 31.5h1M13 31.5h1M17 31.5h1M20 31.5h1M25 31.5h3M29 31.5h1M31 31.5h1M34 31.5h3M38 31.5h1M40 31.5h4M45 31.5h1M47 31.5h2M5 32.5h2M9 32.5h2M15 32.5h3M20 32.5h1M22 32.5h2M27 32.5h3M34 32.5h1M36 32.5h1M40 32.5h2M43 32.5h2M11 33.5h1M15 33.5h4M20 33.5h2M23 33.5h2M26 33.5h3M30 33.5h1M32 33.5h2M35 33.5h1M40 33.5h2M46 33.5h2M5 34.5h1M7 34.5h1M10 34.5h1M16 34.5h2M19 34.5h4M25 34.5h4M30 34.5h3M35 34.5h4M42 34.5h1M44 34.5h5M4 35.5h3M8 35.5h1M11 35.5h5M17 35.5h4M22 35.5h1M26 35.5h2M29 35.5h2M32 35.5h1M34 35.5h1M36 35.5h1M38 35.5h1M40 35.5h1M42 35.5h3M48 35.5h1M4 36.5h1M6 36.5h1M8 36.5h6M16 36.5h2M19 36.5h1M21 36.5h1M25 36.5h2M28 36.5h2M31 36.5h2M37 36.5h3M46 36.5h2M4 37.5h1M6 37.5h4M13 37.5h2M16 37.5h1M19 37.5h1M21 37.5h2M24 37.5h1M26 37.5h2M31 37.5h2M36 37.5h1M39 37.5h1M47 37.5h1M8 38.5h1M10 38.5h1M14 38.5h1M19 38.5h3M23 38.5h4M30 38.5h1M32 38.5h1M35 38.5h2M38 38.5h3M42 38.5h1M44 38.5h2M48 38.5h1M5 39.5h4M12 39.5h3M19 39.5h1M23 39.5h5M32 39.5h1M34 39.5h2M37 39.5h1M39 39.5h1M41 39.5h2M45 39.5h1M47 39.5h2M4 40.5h1M7 40.5h2M10 40.5h1M12 40.5h1M15 40.5h1M18 40.5h3M22 40.5h7M31 40.5h2M35 40.5h2M38 40.5h1M40 40.5h5M47 40.5h1M12 41.5h1M14 41.5h2M18 41.5h1M22 41.5h3M28 41.5h5M35 41.5h1M37 41.5h2M40 41.5h1M44 41.5h1M48 41.5h1M4 42.5h7M14 42.5h1M18 42.5h7M26 42.5h1M28 42.5h1M34 42.5h4M40 42.5h1M42 42.5h1M44 42.5h4M4 43.5h1M10 43.5h1M12 43.5h2M17 43.5h1M22 43.5h1M24 43.5h1M28 43.5h1M30 43.5h5M36 43.5h2M40 43.5h1M44 43.5h1M48 43.5h1M4 44.5h1M6 44.5h3M10 44.5h1M14 44.5h3M19 44.5h1M23 44.5h6M31 44.5h1M35 44.5h11M4 45.5h1M6 45.5h3M10 45.5h1M12 45.5h1M14 45.5h4M19 45.5h2M23 45.5h2M26 45.5h1M28 45.5h1M30 45.5h1M32 45.5h2M35 45.5h2M39 45.5h2M43 45.5h5M4 46.5h1M6 46.5h3M10 46.5h1M13 46.5h1M16 46.5h5M24 46.5h1M26 46.5h3M31 46.5h2M34 46.5h1M37 46.5h1M40 46.5h6M47 46.5h2M4 47.5h1M10 47.5h1M13 47.5h1M15 47.5h3M19 47.5h2M23 47.5h2M27 47.5h2M30 47.5h2M34 47.5h1M36 47.5h3M43 47.5h1M45 47.5h1M4 48.5h7M12 48.5h1M14 48.5h1M16 48.5h2M19 48.5h1M21 48.5h1M23 48.5h1M25 48.5h1M27 48.5h2M30 48.5h3M35 48.5h1M37 48.5h1M41 48.5h2M47 48.5h1"/></svg>
-          <span class="qr-label" data-i18n="promo_scan">Scan to register</span>
-        </div>
-        </div>
-      </div>
-      </div>
-      </div>
-      <div class="promo-dots" role="tablist" aria-label="Choose product">
-        <button class="promo-dot is-active" type="button" data-slide="0" aria-label="AIJoeys" aria-selected="true"></button>
-        <button class="promo-dot" type="button" data-slide="1" aria-label="AIShers" aria-selected="false"></button>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="services" id="services">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <p class="eyebrow" data-i18n="services_eyebrow">What we do</p>
-        <h2 data-i18n="services_title">Services, scoped to your needs</h2>
-        <a href="#services" class="section-share" data-share-id="services" aria-label="Share link to this section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-share-label="services">kloudbiz.com/#services</span></a>
-        <p data-i18n="services_intro">Pick what fits your business. Pricing follows the scope below, so you get a quote built around your project, not a fixed package.</p>
-      </div>
-
-      <div class="services-grid" data-reveal>
-
-        <article class="svc-card glass" id="service-web">
-          <div class="svc-card__head">
-            <span class="svc-card__icon svc-card__icon--sky">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4.5" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h18" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <h3 data-i18n="card_web_title">Websites</h3>
+          <div class="photo">
+            <img
+              src="assets/match.jpg"
+              alt="Illustration of Australian rules football players in action on an oval"
+            /><span class="tc">TC &nbsp;00:14:32</span>
+            <div class="detect"><small>KIT SPONSOR</small></div>
+            <span class="framenum">FRAME / 021800</span>
           </div>
-          <p class="svc-card__intro" data-i18n="card_web_intro">From a simple one-page site to a full online store, built and ready to grow.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_web_b1">Static pages or a dynamic, content-managed site</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_web_b2">DNS and hosting with us, or on your own account</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_web_b3">Custom design matched to your brand</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_web_b4">Online store, bookings, or calendar features</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_web_b5">Secure payment gateway integration</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_web_b6">Fast and mobile-friendly on every device</span></li>
-          </ul>
-          <div class="svc-card__footer"><a href="#quote" class="svc-card__link" data-i18n="svc_enquire">Get started <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        </article>
-
-        <article class="svc-card glass" id="service-gbl">
-          <div class="svc-card__head">
-            <span class="svc-card__icon svc-card__icon--coral">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7-6.1-7-11a7 7 0 1114 0c0 4.9-7 11-7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <h3 data-i18n="card_gbl_title">Google Business Listing</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="card_gbl_intro">Get found on Google Search and Maps when local customers look for you.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_gbl_b1">New profile setup or a cleanup of an existing one</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_gbl_b2">Full verification with Google</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_gbl_b3">Photos, hours, and services done properly</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_gbl_b4">Website and booking links connected</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_gbl_b5">Guidance to earn reviews and rank higher</span></li>
-          </ul>
-          <div class="svc-card__footer"><a href="#quote" class="svc-card__link" data-i18n="svc_enquire">Get started <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        </article>
-
-        <article class="svc-card glass" id="service-android">
-          <div class="svc-card__head">
-            <span class="svc-card__icon svc-card__icon--sun">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="5.5" r="0.9" fill="currentColor"/></svg>
-            </span>
-            <h3 data-i18n="card_android_title">Android Apps</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="card_android_intro">Your business in the Play Store, built for phones and tablets.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="app_b_scope">Scoped to the screens and features you need</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="app_b_build">Native or cross-platform build</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="app_b_backend">Logins, database, and cloud backend</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="app_b_push">Push notifications to reach your users</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="app_b_pay">In-app payments and subscriptions</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_android_b6">Play Store account setup and publishing</span></li>
-          </ul>
-          <div class="svc-card__footer"><a href="#quote" class="svc-card__link" data-i18n="svc_enquire">Get started <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        </article>
-
-        <article class="svc-card glass" id="service-ios">
-          <div class="svc-card__head">
-            <span class="svc-card__icon svc-card__icon--sky">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <h3 data-i18n="card_ios_title">iOS Apps</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="card_ios_intro">A polished iPhone and iPad app, ready for the App Store.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="app_b_scope">Scoped to the screens and features you need</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="app_b_build">Native or cross-platform build</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="app_b_backend">Logins, database, and cloud backend</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="app_b_push">Push notifications to reach your users</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="app_b_pay">In-app payments and subscriptions</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_ios_b6">Apple Developer setup and App Store publishing</span></li>
-          </ul>
-          <div class="svc-card__footer"><a href="#quote" class="svc-card__link" data-i18n="svc_enquire">Get started <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        </article>
-
-        <article class="svc-card glass" id="service-ai">
-          <div class="svc-card__head">
-            <span class="svc-card__icon svc-card__icon--coral">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l8 4-8 4-8-4 8-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 9.5V15c0 1.5 2.7 3 6 3s6-1.5 6-3V9.5" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <h3 data-i18n="card_ai_title">AI Training for Business</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="card_ai_intro">Practical AI workshops and tools scoped to your team, industry, and workflow.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_ai_b1">Custom tutoring and training tools</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_ai_b2">Chatbots trained on your own material</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_ai_b3">Everyday workflow automation</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_ai_b4">Content drafting and summaries</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_ai_b5">Setup, training, and handover included</span></li>
-          </ul>
-          <div class="svc-card__footer"><a href="#ai-training" class="svc-card__link" data-i18n="svc_learnmore">Learn more <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        </article>
-
-        <article class="svc-card glass" id="service-aijoeys">
-          <div class="svc-card__head">
-            <span class="svc-card__icon svc-card__icon--sun">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" stroke="currentColor" stroke-width="1.6"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <h3 data-i18n="card_aishers_title">AIJoeys</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="card_aishers_intro">AI-powered learning that grows with your child, from little joeys to sharp teens.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_aishers_b1">AIJoeys (ages 4–8): numeracy, literacy, habits, and emotions</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_aishers_b2">AIShers (ages 8+): coding with AI and app building</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_aishers_b3">Play-first for little ones, project-based for older kids</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_aishers_b4">Runs on any tablet or laptop</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_aishers_b5">Privacy-first, no sign-up needed</span></li>
-          </ul>
-          <div class="svc-card__footer"><a href="#aijoeys" class="svc-card__link" data-i18n="svc_learnmore">Learn more <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        </article>
-
-                <article class="svc-card glass" id="service-social">
-          <div class="svc-card__head">
-            <span class="svc-card__icon svc-card__icon--sky">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="5" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 10.9l7.2-3.8M8.4 13.1l7.2 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <h3 data-i18n="card_social_title">Social Media &amp; Online Sales</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="card_social_intro">Grow your presence and sell more across social platforms and online marketplaces.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_social_b1">Facebook and Instagram Business pages</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_social_b2">X (Twitter) and WhatsApp Business profiles</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_social_b3">Amazon, eBay, and Etsy seller accounts</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_social_b4">Google Shopping product listings</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_social_b5">Consistent branding across all platforms</span></li>
-          </ul>
-          <div class="svc-card__footer"><a href="#social-media" class="svc-card__link" data-i18n="svc_learnmore">Learn more <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        </article>
-
-        <article class="svc-card glass" id="service-content">
-          <div class="svc-card__head">
-            <span class="svc-card__icon svc-card__icon--sun">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <h3 data-i18n="card_content_title">Digital Content</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="card_content_intro">Eye-catching visuals that keep your brand looking sharp and consistent.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_content_b1">Logos, banners, and social graphics</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_content_b2">Product photos and clean edits</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_content_b3">Short videos and reels</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_content_b4">Posters, flyers, and menus</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="card_content_b5">Reusable brand kit and templates</span></li>
-          </ul>
-          <div class="svc-card__footer"><a href="#quote" class="svc-card__link" data-i18n="svc_enquire">Get started <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        </article>
-
-      </div>
-
-      <div class="services-foot" data-reveal>
-        <p data-i18n="services_foot">Not sure where to start? Tell us a little about your business and we will point you the right way.</p>
-        <a href="#quote" class="btn btn--primary" data-i18n="services_foot_cta">Get your free quote</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="ai-training section--alt" id="social-media">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <p class="eyebrow" data-i18n="social_eyebrow">Social Media &amp; Online Sales</p>
-        <h2 data-i18n="social_title">Reach customers everywhere they shop</h2>
-        <a href="#social-media" class="section-share" data-share-id="social-media" aria-label="Share link to this section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-share-label="social-media">kloudbiz.com/#social-media</span></a>
-        <p data-i18n="social_intro">We set up and connect your social profiles and online sales channels — so your business shows up where your customers already are.</p>
-      </div>
-      <div class="social-grid" data-reveal>
-        <div class="svc-card glass">
-          <div class="svc-card__head">
-            <div class="svc-card__icon svc-card__icon--sky">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="19" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.9l7.2-3.8M8.4 13.1l7.2 3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <figcaption>
+            <div>
+              <b>Exposure timeline</b><span>Q2&nbsp; / &nbsp;04:10</span>
             </div>
-            <h3 data-i18n="social_plat_title">Social Platforms</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="social_plat_intro">Professional setup, branding, and guidance for each channel.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="social_plat_b1">Facebook Business page and Meta integration</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="social_plat_b2">Instagram Business profile and shop setup</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="social_plat_b3">X (Twitter) brand page</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="social_plat_b4">WhatsApp Business profile with quick replies</span></li>
-          </ul>
-        </div>
-        <div class="svc-card glass">
-          <div class="svc-card__head">
-            <div class="svc-card__icon svc-card__icon--coral">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 6h18" stroke="currentColor" stroke-width="1.8"/><path d="M16 10a4 4 0 01-8 0" stroke="currentColor" stroke-width="1.8"/></svg>
+            <div class="timeline" aria-hidden="true"></div>
+            <div class="legend">
+              <span><i></i> On-kit</span><span><i></i> Boundary</span
+              ><span><i></i> Broadcast</span>
             </div>
-            <h3 data-i18n="social_sales_title">Online Marketplaces</h3>
+          </figcaption>
+        </figure>
+      </div>
+      <section class="strip">
+        <div class="wrap stripin">
+          <b>Sports we analyse</b
+          ><a href="sports.html#ball"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <ellipse
+                cx="12"
+                cy="12"
+                rx="6.5"
+                ry="11"
+                transform="rotate(48 12 12)"
+              />
+              <path d="m7 16 9-9m-6 3 3 3m0-6 3 3" /></svg
+            >AFL</a
+          ><a href="sports.html#cricket"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m4 19 8-9 4 4-8 9-4-4Zm10-8 6-8 2 2-7 8" />
+              <circle cx="5" cy="7" r="2.5" /></svg
+            >Cricket</a
+          ><a href="sports.html#kabaddi"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="7" cy="5" r="2" />
+              <circle cx="18" cy="5" r="2" />
+              <path
+                d="m2 21 4-8 2-5 4 4 5-4 3 6 2 7M6 13l5 3 1 5m7-8-4 4"
+              /></svg
+            >Kabaddi</a
+          ><a href="sports.html#kho"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="16" cy="4" r="2" />
+              <path
+                d="m4 11 5-4 5 1 3 5 5-1m-8-4-5 7 6 3-2 4m-4-7-4 5H1"
+              /></svg
+            >Kho Kho</a
+          >
+        </div>
+      </section>
+      <div class="wrap section">
+        <div class="eyebrow"><i></i>Our analysis</div>
+        <h2>The value inside the footage.</h2>
+        <div class="cards">
+          <article>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            <h3>Exposure timing</h3>
+            <p>
+              See when each sponsor appears, how long it stays visible and how
+              often it returns.
+            </p>
+            <p>
+              For a renewal meeting, cue the moments a partner appeared and show
+              how its exposure was spread across the match. A single long
+              appearance tells a different story from brief sightings in every
+              quarter.
+            </p>
+          </article>
+          <article>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+              <rect x="8" y="8" width="8" height="8" rx="1" />
+            </svg>
+            <h3>Logo placement</h3>
+            <p>
+              Locate each logo in the frame and distinguish kit, signage and
+              broadcast overlays.
+            </p>
+            <p>
+              Answer a practical sales question: when the camera follows play,
+              which parts of the ground stay in shot? Use examples from the
+              video to explain the difference between a guernsey position and a
+              boundary board.
+            </p>
+          </article>
+          <article>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 3v18h18M7 16v-4m5 4V7m5 9v-6" />
+            </svg>
+            <h3>Digital valuation</h3>
+            <p>
+              Bring sponsor-level exposure together into an estimated value for
+              the entire video.
+            </p>
+            <p>
+              Give your committee a starting point for pricing discussions. The
+              estimate ties the footage to audience and media-rate assumptions,
+              so you can explain to a prospective partner how you arrived at a
+              figure.
+            </p>
+          </article>
+        </div>
+        <section class="club-guide">
+          <h2>What did our partner get on match day?</h2>
+          <p>
+            Imagine a local business sponsors a boundary board for a home game.
+            Your club knows the board was installed. The business owner wants to
+            see what viewers at home could actually see. A timestamp lets you
+            take them straight to a passage of play where their logo is legible
+            and show how long it stays on screen.
+          </p>
+          <p>
+            That same record can guide your next home game. If most of the
+            partner’s exposure came from one camera angle, the commercial
+            manager and production crew have a specific placement to review
+            before offering the package again.
+          </p>
+        </section>
+        <section class="cta">
+          <div>
+            <div class="eyebrow"><i></i>Pricing & enquiries</div>
+            <h2>What is your footage worth?</h2>
+            <p>
+              Tell us about your sport, video length and reporting needs. We’ll
+              discuss the scope and pricing with you.
+            </p>
           </div>
-          <p class="svc-card__intro" data-i18n="social_sales_intro">List your products where buyers already browse.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="social_sales_b1">Amazon Seller Central account setup</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="social_sales_b2">eBay store and listing strategy</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="social_sales_b3">Etsy shop for handmade or creative products</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="social_sales_b4">Google Shopping product feed</span></li>
-          </ul>
-        </div>
+          <a class="btn" href="contact.html"
+            >Discuss your project<svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 12h15m-6-6 6 6-6 6" /></svg
+          ></a>
+        </section>
       </div>
-      <div class="services-foot" data-reveal>
-        <a href="#quote" class="btn btn--primary" data-i18n="social_cta">Book a free session</a>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="index.html" aria-label="KloudBiz home"
+          >KloudBiz<span>.</span></a
+        ><span>Sports sponsorship intelligence</span
+        ><a href="contact.html"
+          >Contact
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
       </div>
-    </div>
-  </section>
-
-  <section class="ai-training" id="ai-training">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <p class="eyebrow" data-i18n="ai_eyebrow">AI Training for Business</p>
-        <h2 data-i18n="ai_title">Learn AI, applied to the real world</h2>
-        <a href="#ai-training" class="section-share" data-share-id="ai-training" aria-label="Share link to this section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-share-label="ai-training">kloudbiz.com/#ai-training</span></a>
-        <p data-i18n="ai_intro">Practical training sessions for teams and individuals, covering the tools and techniques that make a real difference at work.</p>
-      </div>
-      <div class="ai-training-grid" data-reveal>
-        <div class="svc-card glass">
-          <div class="svc-card__head">
-            <div class="svc-card__icon svc-card__icon--sky">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M8 10v1M12 10v1M16 10v1M8 14v1M12 14v1M16 14v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3 data-i18n="ai_biz_title">For Businesses</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="ai_biz_intro">Get your team confident with AI, faster. We tailor each session to your tools, industry, and workflow.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ai_biz_b1">Half-day or full-day team workshops</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ai_biz_b2">Prompting, automation, and content generation</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ai_biz_b3">Hands-on practice with tools your team will actually use</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ai_biz_b4">Ongoing support and guidance after the session</span></li>
-          </ul>
-        </div>
-        <div class="svc-card glass">
-          <div class="svc-card__head">
-            <div class="svc-card__icon svc-card__icon--coral">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </div>
-            <h3 data-i18n="ai_ind_title">For Individuals</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="ai_ind_intro">One-on-one coaching built around your goals, your pace, and your current level.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ai_ind_b1">Personal sessions, online or in person</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ai_ind_b2">Learn ChatGPT, Claude, Gemini, and more</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ai_ind_b3">Real skills you can use straight away</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ai_ind_b4">No technical background needed</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="services-foot" data-reveal>
-        <a href="#quote" class="btn btn--primary" data-i18n="ai_cta">Book a free session</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="ai-training section--alt" id="aijoeys">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <p class="eyebrow" data-i18n="aijoeys_eyebrow">AIJoeys</p>
-        <h2 data-i18n="aijoeys_title">Playful AI learning for little ones</h2>
-        <a href="#aijoeys" class="section-share" data-share-id="aijoeys" aria-label="Share link to this section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-share-label="aijoeys">kloudbiz.com/#aijoeys</span></a>
-        <p data-i18n="aijoeys_intro">Kinder-based, play-first learning for ages 4 to 8.</p>
-      </div>
-      <div class="product-layout" data-reveal>
-        <div class="svc-card glass">
-          <div class="svc-card__head">
-            <div class="svc-card__icon svc-card__icon--sun">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 8.2C8 6.6 7.7 4.6 8.3 2.9 9.4 4 10 5.6 10 7.3"/><path d="M15 8.2c1-1.6 1.3-3.6.7-5.3C14.6 4 14 5.6 14 7.3"/><path d="M8.3 8.8C7.5 9.7 7 11 7 12.4 7 15.2 9.2 17 12 17s5-1.8 5-4.6c0-1.4-.5-2.7-1.3-3.6"/><circle cx="10" cy="11.4" r=".7" fill="currentColor" stroke="none"/><circle cx="14" cy="11.4" r=".7" fill="currentColor" stroke="none"/><path d="M12 13v1.3"/><path d="M10.8 14.4c.7.6 1.7.6 2.4 0"/></svg>
-            </div>
-            <h3 data-i18n="aijoeys_j_title">AIJoeys</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="aijoeys_j_intro">Ages 4–8. Kinder-based learning through play-first activities.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aijoeys_j_b1">Early numeracy through play</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aijoeys_j_b2">Literacy and first words</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aijoeys_j_b3">Good daily habits</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aijoeys_j_b4">Understanding emotions</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aijoeys_j_b5">Social and sharing skills</span></li>
-          </ul>
-        </div>
-        <div class="product-register glass">
-          <div class="promo-qr">
-            <svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 53" shape-rendering="crispEdges" role="img" aria-label="QR code — scan to register for AIJoeys"><path fill="#ffffff" d="M0 0h53v53H0z"/><path stroke="#151a2e" d="M4 4.5h7M13 4.5h3M18 4.5h1M21 4.5h3M25 4.5h2M29 4.5h1M33 4.5h5M40 4.5h1M42 4.5h7M4 5.5h1M10 5.5h1M13 5.5h2M17 5.5h1M19 5.5h1M22 5.5h3M27 5.5h2M30 5.5h2M35 5.5h1M39 5.5h1M42 5.5h1M48 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M12 6.5h3M17 6.5h6M27 6.5h1M29 6.5h2M32 6.5h1M36 6.5h2M39 6.5h1M42 6.5h1M44 6.5h3M48 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M12 7.5h1M14 7.5h1M16 7.5h2M22 7.5h4M27 7.5h1M30 7.5h1M33 7.5h1M35 7.5h1M39 7.5h2M42 7.5h1M44 7.5h3M48 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M12 8.5h2M17 8.5h1M19 8.5h1M23 8.5h13M38 8.5h3M42 8.5h1M44 8.5h3M48 8.5h1M4 9.5h1M10 9.5h1M12 9.5h2M15 9.5h1M18 9.5h2M22 9.5h1M24 9.5h1M28 9.5h1M31 9.5h1M33 9.5h1M35 9.5h1M42 9.5h1M48 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h1M28 10.5h1M30 10.5h1M32 10.5h1M34 10.5h1M36 10.5h1M38 10.5h1M40 10.5h1M42 10.5h7M12 11.5h5M18 11.5h7M28 11.5h5M35 11.5h2M39 11.5h2M4 12.5h1M6 12.5h5M13 12.5h4M19 12.5h2M22 12.5h1M24 12.5h5M30 12.5h2M33 12.5h2M37 12.5h1M39 12.5h1M42 12.5h5M4 13.5h2M11 13.5h1M14 13.5h1M17 13.5h1M20 13.5h5M28 13.5h2M33 13.5h2M39 13.5h2M44 13.5h2M47 13.5h2M5 14.5h3M10 14.5h3M16 14.5h2M19 14.5h1M22 14.5h1M26 14.5h2M30 14.5h1M33 14.5h1M35 14.5h1M37 14.5h3M41 14.5h3M45 14.5h1M47 14.5h1M4 15.5h1M9 15.5h1M13 15.5h2M16 15.5h1M18 15.5h1M21 15.5h1M23 15.5h2M30 15.5h2M34 15.5h1M36 15.5h2M39 15.5h3M44 15.5h3M4 16.5h3M10 16.5h2M16 16.5h3M20 16.5h1M22 16.5h1M24 16.5h1M27 16.5h1M29 16.5h1M31 16.5h1M33 16.5h3M39 16.5h2M42 16.5h1M48 16.5h1M5 17.5h1M8 17.5h2M17 17.5h2M20 17.5h1M23 17.5h3M27 17.5h1M29 17.5h1M31 17.5h1M33 17.5h4M39 17.5h3M44 17.5h1M46 17.5h1M48 17.5h1M10 18.5h1M12 18.5h2M15 18.5h1M20 18.5h1M22 18.5h1M28 18.5h1M30 18.5h2M37 18.5h1M40 18.5h1M44 18.5h2M47 18.5h1M6 19.5h4M18 19.5h3M22 19.5h2M25 19.5h1M27 19.5h3M33 19.5h1M36 19.5h3M40 19.5h4M45 19.5h3M4 20.5h1M6 20.5h1M9 20.5h4M14 20.5h1M17 20.5h1M19 20.5h1M21 20.5h2M24 20.5h1M33 20.5h1M35 20.5h1M37 20.5h1M41 20.5h2M48 20.5h1M4 21.5h2M9 21.5h1M11 21.5h1M17 21.5h1M19 21.5h2M24 21.5h1M28 21.5h2M33 21.5h2M36 21.5h1M39 21.5h3M44 21.5h3M5 22.5h1M8 22.5h1M10 22.5h1M12 22.5h2M16 22.5h3M20 22.5h2M25 22.5h4M30 22.5h1M35 22.5h5M41 22.5h3M45 22.5h3M4 23.5h3M9 23.5h1M11 23.5h1M15 23.5h4M20 23.5h2M23 23.5h1M27 23.5h1M31 23.5h1M34 23.5h1M36 23.5h2M39 23.5h1M43 23.5h1M45 23.5h3M5 24.5h8M14 24.5h1M19 24.5h11M33 24.5h1M35 24.5h1M38 24.5h8M48 24.5h1M4 25.5h1M6 25.5h3M12 25.5h2M15 25.5h1M17 25.5h1M21 25.5h1M23 25.5h2M28 25.5h1M31 25.5h4M39 25.5h2M44 25.5h3M48 25.5h1M7 26.5h2M10 26.5h1M12 26.5h1M14 26.5h2M17 26.5h2M20 26.5h2M24 26.5h1M26 26.5h1M28 26.5h2M31 26.5h1M33 26.5h2M36 26.5h1M38 26.5h3M42 26.5h1M44 26.5h1M46 26.5h1M5 27.5h1M8 27.5h1M12 27.5h1M17 27.5h1M24 27.5h1M28 27.5h1M31 27.5h5M38 27.5h1M40 27.5h1M44 27.5h3M6 28.5h1M8 28.5h6M16 28.5h1M18 28.5h1M20 28.5h2M24 28.5h7M33 28.5h1M35 28.5h1M38 28.5h8M47 28.5h1M7 29.5h1M14 29.5h1M17 29.5h1M22 29.5h5M29 29.5h1M31 29.5h1M33 29.5h3M39 29.5h1M42 29.5h1M45 29.5h2M48 29.5h1M4 30.5h1M7 30.5h1M9 30.5h2M14 30.5h1M17 30.5h1M20 30.5h1M25 30.5h2M30 30.5h1M32 30.5h1M34 30.5h2M37 30.5h3M41 30.5h1M45 30.5h3M5 31.5h2M8 31.5h2M11 31.5h1M13 31.5h1M16 31.5h1M18 31.5h1M20 31.5h4M25 31.5h1M28 31.5h2M31 31.5h1M33 31.5h4M38 31.5h2M42 31.5h2M46 31.5h1M48 31.5h1M4 32.5h1M7 32.5h2M10 32.5h4M17 32.5h1M19 32.5h2M22 32.5h1M24 32.5h2M27 32.5h2M31 32.5h1M34 32.5h1M37 32.5h1M40 32.5h1M42 32.5h1M44 32.5h1M47 32.5h2M4 33.5h3M8 33.5h2M15 33.5h2M20 33.5h3M26 33.5h2M31 33.5h4M36 33.5h1M40 33.5h1M42 33.5h1M48 33.5h1M4 34.5h1M6 34.5h1M10 34.5h1M12 34.5h3M17 34.5h2M21 34.5h2M24 34.5h8M35 34.5h1M39 34.5h1M43 34.5h1M46 34.5h2M4 35.5h1M6 35.5h1M8 35.5h2M11 35.5h2M14 35.5h1M16 35.5h1M18 35.5h2M22 35.5h1M28 35.5h3M32 35.5h2M36 35.5h4M42 35.5h2M45 35.5h2M48 35.5h1M5 36.5h3M9 36.5h2M12 36.5h3M16 36.5h2M19 36.5h3M24 36.5h1M27 36.5h5M33 36.5h1M37 36.5h2M43 36.5h2M47 36.5h1M5 37.5h2M13 37.5h1M16 37.5h3M20 37.5h1M22 37.5h1M24 37.5h1M26 37.5h1M28 37.5h2M31 37.5h6M40 37.5h2M45 37.5h2M8 38.5h1M10 38.5h1M12 38.5h1M15 38.5h1M17 38.5h2M20 38.5h3M24 38.5h1M26 38.5h2M31 38.5h1M38 38.5h4M43 38.5h3M47 38.5h1M5 39.5h4M11 39.5h1M13 39.5h7M22 39.5h1M25 39.5h2M28 39.5h3M33 39.5h2M36 39.5h2M39 39.5h2M45 39.5h4M4 40.5h1M7 40.5h2M10 40.5h1M14 40.5h2M20 40.5h1M23 40.5h6M30 40.5h1M33 40.5h1M35 40.5h1M37 40.5h1M40 40.5h5M47 40.5h2M12 41.5h2M16 41.5h1M18 41.5h1M20 41.5h2M23 41.5h2M28 41.5h4M33 41.5h3M37 41.5h1M39 41.5h2M44 41.5h3M48 41.5h1M4 42.5h7M14 42.5h2M17 42.5h4M24 42.5h1M26 42.5h1M28 42.5h1M33 42.5h1M35 42.5h2M38 42.5h3M42 42.5h1M44 42.5h1M46 42.5h2M4 43.5h1M10 43.5h1M12 43.5h5M18 43.5h2M22 43.5h3M28 43.5h10M39 43.5h2M44 43.5h5M4 44.5h1M6 44.5h3M10 44.5h1M12 44.5h2M16 44.5h2M24 44.5h7M34 44.5h2M38 44.5h8M47 44.5h2M4 45.5h1M6 45.5h3M10 45.5h1M12 45.5h1M15 45.5h2M20 45.5h3M24 45.5h1M26 45.5h2M29 45.5h1M32 45.5h1M34 45.5h3M39 45.5h1M44 45.5h2M48 45.5h1M4 46.5h1M6 46.5h3M10 46.5h1M12 46.5h1M14 46.5h3M19 46.5h2M23 46.5h1M25 46.5h1M30 46.5h1M33 46.5h1M35 46.5h1M38 46.5h1M40 46.5h2M45 46.5h1M47 46.5h1M4 47.5h1M10 47.5h1M13 47.5h3M18 47.5h2M21 47.5h4M26 47.5h1M28 47.5h1M32 47.5h3M36 47.5h2M39 47.5h3M46 47.5h1M4 48.5h7M12 48.5h2M15 48.5h1M20 48.5h1M23 48.5h1M26 48.5h5M33 48.5h3M38 48.5h2M41 48.5h1M43 48.5h1M45 48.5h1M47 48.5h1"/></svg>
-            <span class="qr-label" data-i18n="promo_scan">Scan to register</span>
-          </div>
-          <div class="product-register__cta">
-            <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSf3ksWtRByd3KIH6SCPoIChasOqXwxjwuT9wD25QdoK97YyZA/viewform?usp=header" target="_blank" rel="noopener"><span data-i18n="register_here">Register here</span></a>
-            <a class="btn btn--ghost" href="#quote" data-i18n="aijoeys_cta">Enquire for your school or centre</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ai-training" id="aishers">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <p class="eyebrow" data-i18n="aishers_eyebrow">AIShers</p>
-        <h2 data-i18n="aishers_title">Real AI skills as they grow</h2>
-        <a href="#aishers" class="section-share" data-share-id="aishers" aria-label="Share link to this section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-share-label="aishers">kloudbiz.com/#aishers</span></a>
-        <p data-i18n="aishers_intro">School and college level building with AI, for ages 8 and up.</p>
-      </div>
-      <div class="product-layout" data-reveal>
-        <div class="svc-card glass">
-          <div class="svc-card__head">
-            <div class="svc-card__icon svc-card__icon--sun">
-              <img src="public/flaticon-lion.png" alt="Lion" width="32" height="32" style="display:block">
-            </div>
-            <h3 data-i18n="aijoeys_a_title">AIShers</h3>
-          </div>
-          <p class="svc-card__intro" data-i18n="aijoeys_a_intro">Ages 8+. School and college level building with AI.</p>
-          <ul class="svc-list">
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aijoeys_a_b1">Coding with AI</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aijoeys_a_b2">Building web apps</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aijoeys_a_b3">Building Android and iOS apps</span></li>
-          </ul>
-        </div>
-        <div class="product-register glass">
-          <div class="promo-qr">
-            <svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 53" shape-rendering="crispEdges" role="img" aria-label="QR code — scan to register for AIShers"><path fill="#ffffff" d="M0 0h53v53H0z"/><path stroke="#151a2e" d="M4 4.5h7M13 4.5h2M23 4.5h2M26 4.5h1M29 4.5h7M40 4.5h1M42 4.5h7M4 5.5h1M10 5.5h1M15 5.5h1M17 5.5h1M20 5.5h1M23 5.5h4M30 5.5h2M33 5.5h3M39 5.5h1M42 5.5h1M48 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M14 6.5h1M16 6.5h3M20 6.5h1M23 6.5h1M25 6.5h2M29 6.5h3M36 6.5h1M39 6.5h1M42 6.5h1M44 6.5h3M48 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M15 7.5h1M19 7.5h1M21 7.5h1M24 7.5h2M28 7.5h4M34 7.5h1M39 7.5h2M42 7.5h1M44 7.5h3M48 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M14 8.5h1M18 8.5h3M24 8.5h5M31 8.5h4M36 8.5h5M42 8.5h1M44 8.5h3M48 8.5h1M4 9.5h1M10 9.5h1M12 9.5h1M15 9.5h3M19 9.5h2M23 9.5h2M28 9.5h3M34 9.5h2M42 9.5h1M48 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h1M28 10.5h1M30 10.5h1M32 10.5h1M34 10.5h1M36 10.5h1M38 10.5h1M40 10.5h1M42 10.5h7M14 11.5h1M18 11.5h3M23 11.5h2M28 11.5h4M33 11.5h1M38 11.5h1M4 12.5h1M7 12.5h1M9 12.5h2M12 12.5h3M20 12.5h3M24 12.5h5M30 12.5h1M32 12.5h2M35 12.5h1M38 12.5h1M40 12.5h2M43 12.5h1M6 13.5h1M9 13.5h1M11 13.5h2M15 13.5h1M17 13.5h2M24 13.5h4M35 13.5h1M41 13.5h1M44 13.5h1M46 13.5h1M48 13.5h1M5 14.5h1M7 14.5h2M10 14.5h2M13 14.5h1M16 14.5h3M22 14.5h3M26 14.5h2M29 14.5h1M31 14.5h1M34 14.5h2M38 14.5h1M45 14.5h1M48 14.5h1M4 15.5h3M9 15.5h1M11 15.5h1M13 15.5h3M17 15.5h1M19 15.5h4M28 15.5h1M30 15.5h2M35 15.5h3M40 15.5h1M42 15.5h1M44 15.5h2M47 15.5h2M7 16.5h1M9 16.5h2M13 16.5h2M18 16.5h2M22 16.5h1M26 16.5h2M29 16.5h1M32 16.5h9M43 16.5h2M5 17.5h1M8 17.5h2M11 17.5h2M14 17.5h5M21 17.5h7M29 17.5h1M31 17.5h2M35 17.5h2M38 17.5h1M41 17.5h1M48 17.5h1M4 18.5h2M7 18.5h4M14 18.5h6M24 18.5h3M28 18.5h3M32 18.5h2M38 18.5h3M43 18.5h1M45 18.5h1M47 18.5h1M4 19.5h1M6 19.5h3M11 19.5h1M14 19.5h1M16 19.5h1M18 19.5h3M25 19.5h1M29 19.5h4M34 19.5h4M39 19.5h1M41 19.5h1M44 19.5h1M7 20.5h1M9 20.5h2M13 20.5h3M17 20.5h1M21 20.5h2M24 20.5h2M27 20.5h1M31 20.5h1M33 20.5h1M36 20.5h2M41 20.5h3M45 20.5h3M5 21.5h2M9 21.5h1M12 21.5h1M16 21.5h1M19 21.5h2M24 21.5h1M27 21.5h2M30 21.5h2M33 21.5h1M35 21.5h1M39 21.5h1M42 21.5h1M44 21.5h2M5 22.5h1M10 22.5h1M14 22.5h1M16 22.5h2M21 22.5h1M23 22.5h2M28 22.5h1M32 22.5h1M35 22.5h1M37 22.5h3M43 22.5h6M5 23.5h2M11 23.5h1M13 23.5h1M15 23.5h1M17 23.5h2M20 23.5h1M22 23.5h2M26 23.5h1M34 23.5h1M36 23.5h3M40 23.5h1M43 23.5h2M48 23.5h1M5 24.5h1M7 24.5h7M15 24.5h1M20 24.5h1M22 24.5h1M24 24.5h6M32 24.5h4M37 24.5h1M40 24.5h5M47 24.5h1M5 25.5h1M8 25.5h1M12 25.5h3M16 25.5h1M20 25.5h1M22 25.5h1M24 25.5h1M28 25.5h2M31 25.5h2M35 25.5h1M40 25.5h1M44 25.5h1M47 25.5h2M4 26.5h2M8 26.5h1M10 26.5h1M12 26.5h4M17 26.5h1M19 26.5h1M21 26.5h1M23 26.5h2M26 26.5h1M28 26.5h1M30 26.5h2M33 26.5h1M36 26.5h5M42 26.5h1M44 26.5h1M46 26.5h3M4 27.5h2M8 27.5h1M12 27.5h1M16 27.5h1M20 27.5h1M22 27.5h3M28 27.5h6M38 27.5h1M40 27.5h1M44 27.5h2M47 27.5h2M6 28.5h1M8 28.5h6M15 28.5h2M19 28.5h3M24 28.5h6M31 28.5h2M34 28.5h4M39 28.5h7M47 28.5h2M4 29.5h1M6 29.5h3M11 29.5h1M13 29.5h1M16 29.5h1M18 29.5h4M23 29.5h3M28 29.5h2M31 29.5h2M36 29.5h1M38 29.5h1M40 29.5h1M42 29.5h1M44 29.5h1M48 29.5h1M5 30.5h2M8 30.5h1M10 30.5h4M16 30.5h2M19 30.5h3M26 30.5h2M30 30.5h2M33 30.5h2M41 30.5h1M43 30.5h2M46 30.5h2M5 31.5h3M9 31.5h1M11 31.5h1M13 31.5h1M17 31.5h1M20 31.5h1M25 31.5h3M29 31.5h1M31 31.5h1M34 31.5h3M38 31.5h1M40 31.5h4M45 31.5h1M47 31.5h2M5 32.5h2M9 32.5h2M15 32.5h3M20 32.5h1M22 32.5h2M27 32.5h3M34 32.5h1M36 32.5h1M40 32.5h2M43 32.5h2M11 33.5h1M15 33.5h4M20 33.5h2M23 33.5h2M26 33.5h3M30 33.5h1M32 33.5h2M35 33.5h1M40 33.5h2M46 33.5h2M5 34.5h1M7 34.5h1M10 34.5h1M16 34.5h2M19 34.5h4M25 34.5h4M30 34.5h3M35 34.5h4M42 34.5h1M44 34.5h5M4 35.5h3M8 35.5h1M11 35.5h5M17 35.5h4M22 35.5h1M26 35.5h2M29 35.5h2M32 35.5h1M34 35.5h1M36 35.5h1M38 35.5h1M40 35.5h1M42 35.5h3M48 35.5h1M4 36.5h1M6 36.5h1M8 36.5h6M16 36.5h2M19 36.5h1M21 36.5h1M25 36.5h2M28 36.5h2M31 36.5h2M37 36.5h3M46 36.5h2M4 37.5h1M6 37.5h4M13 37.5h2M16 37.5h1M19 37.5h1M21 37.5h2M24 37.5h1M26 37.5h2M31 37.5h2M36 37.5h1M39 37.5h1M47 37.5h1M8 38.5h1M10 38.5h1M14 38.5h1M19 38.5h3M23 38.5h4M30 38.5h1M32 38.5h1M35 38.5h2M38 38.5h3M42 38.5h1M44 38.5h2M48 38.5h1M5 39.5h4M12 39.5h3M19 39.5h1M23 39.5h5M32 39.5h1M34 39.5h2M37 39.5h1M39 39.5h1M41 39.5h2M45 39.5h1M47 39.5h2M4 40.5h1M7 40.5h2M10 40.5h1M12 40.5h1M15 40.5h1M18 40.5h3M22 40.5h7M31 40.5h2M35 40.5h2M38 40.5h1M40 40.5h5M47 40.5h1M12 41.5h1M14 41.5h2M18 41.5h1M22 41.5h3M28 41.5h5M35 41.5h1M37 41.5h2M40 41.5h1M44 41.5h1M48 41.5h1M4 42.5h7M14 42.5h1M18 42.5h7M26 42.5h1M28 42.5h1M34 42.5h4M40 42.5h1M42 42.5h1M44 42.5h4M4 43.5h1M10 43.5h1M12 43.5h2M17 43.5h1M22 43.5h1M24 43.5h1M28 43.5h1M30 43.5h5M36 43.5h2M40 43.5h1M44 43.5h1M48 43.5h1M4 44.5h1M6 44.5h3M10 44.5h1M14 44.5h3M19 44.5h1M23 44.5h6M31 44.5h1M35 44.5h11M4 45.5h1M6 45.5h3M10 45.5h1M12 45.5h1M14 45.5h4M19 45.5h2M23 45.5h2M26 45.5h1M28 45.5h1M30 45.5h1M32 45.5h2M35 45.5h2M39 45.5h2M43 45.5h5M4 46.5h1M6 46.5h3M10 46.5h1M13 46.5h1M16 46.5h5M24 46.5h1M26 46.5h3M31 46.5h2M34 46.5h1M37 46.5h1M40 46.5h6M47 46.5h2M4 47.5h1M10 47.5h1M13 47.5h1M15 47.5h3M19 47.5h2M23 47.5h2M27 47.5h2M30 47.5h2M34 47.5h1M36 47.5h3M43 47.5h1M45 47.5h1M4 48.5h7M12 48.5h1M14 48.5h1M16 48.5h2M19 48.5h1M21 48.5h1M23 48.5h1M25 48.5h1M27 48.5h2M30 48.5h3M35 48.5h1M37 48.5h1M41 48.5h2M47 48.5h1"/></svg>
-            <span class="qr-label" data-i18n="promo_scan">Scan to register</span>
-          </div>
-          <div class="product-register__cta">
-            <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfcOlzXv77rJ-0B0rWmLFvYZgpm4zQUh2xBDJJPikmVmJExeg/viewform?usp=dialog" target="_blank" rel="noopener"><span data-i18n="register_here">Register here</span></a>
-            <a class="btn btn--ghost" href="#quote" data-i18n="aijoeys_cta">Enquire for your school or centre</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="why" id="why">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <p class="eyebrow" data-i18n="why_eyebrow">Why Kloudbiz</p>
-        <h2 data-i18n="why_title">A small studio, on purpose</h2>
-        <a href="#why" class="section-share" data-share-id="why" aria-label="Share link to this section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-share-label="why">kloudbiz.com/#why</span></a>
-      </div>
-      <div class="why-grid" data-reveal>
-        <div class="why-card glass">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.8"/></svg>
-          <h3 data-i18n="why_c1_title">Transform your business using AI</h3>
-          <p data-i18n="why_c1_body">From AI-powered learning tools to smarter day-to-day workflows, we bring practical AI into the parts of your business that actually benefit from it.</p>
-        </div>
-        <div class="why-card glass">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 18a4.5 4.5 0 01-.6-8.96A5.5 5.5 0 0117 9.5a4 4 0 01.5 7.98" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 18h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <h3 data-i18n="why_c2_title">Power your business using Cloud</h3>
-          <p data-i18n="why_c2_body">Websites, apps, and tools hosted and run in the cloud — reliable, accessible anywhere, and ready to scale as your business grows.</p>
-        </div>
-        <div class="why-card glass">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <h3 data-i18n="why_c3_title">Pricing scoped to what you need</h3>
-          <p data-i18n="why_c3_body">No blanket packages — you get a quote based on the actual shape of your project, not a one-size-fits-all rate card.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="action" id="quote">
-    <div class="container">
-      <div class="action__head" data-reveal>
-        <h2 data-i18n="quote_title">Book your free consultation</h2>
-        <a href="#quote" class="section-share" data-share-id="quote" aria-label="Share link to this section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-share-label="quote">kloudbiz.com/#quote</span></a>
-        <p data-i18n="hero_title">Tell us what you need — we'll get back to you on WhatsApp.</p>
-        <p data-i18n="hero_subtitle">Pick one or more services below.</p>
-      </div>
-
-      <div class="action-card glass" data-reveal>
-        <fieldset class="service-picker">
-        <legend class="picker-label"><span data-i18n="picker_label">What do you need?</span> <span class="hint" data-i18n="picker_hint">(select any that apply)</span></legend>
-        <div class="service-grid">
-
-          <input type="checkbox" id="svc-web-q" class="service-checkbox" value="Website">
-          <label for="svc-web-q" class="service-tile">
-            <span class="service-tile__check"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11l5 5L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="service-tile__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-            <span class="service-tile__icon-wrap service-tile__icon-wrap--sky">
-              <svg class="service-tile__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4.5" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h18" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <span class="service-tile__label" data-i18n="svc_web">Build Your Website</span>
-          </label>
-
-          <input type="checkbox" id="svc-gbl-q" class="service-checkbox" value="Google Listing">
-          <label for="svc-gbl-q" class="service-tile">
-            <span class="service-tile__check"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11l5 5L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="service-tile__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-            <span class="service-tile__icon-wrap service-tile__icon-wrap--coral">
-              <svg class="service-tile__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7-6.1-7-11a7 7 0 1114 0c0 4.9-7 11-7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <span class="service-tile__label" data-i18n="svc_gbl">Create Google Listing</span>
-          </label>
-
-          <input type="checkbox" id="svc-android-q" class="service-checkbox" value="Android App">
-          <label for="svc-android-q" class="service-tile">
-            <span class="service-tile__check"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11l5 5L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="service-tile__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-            <span class="service-tile__icon-wrap service-tile__icon-wrap--sun">
-              <svg class="service-tile__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="5.5" r="0.9" fill="currentColor"/></svg>
-            </span>
-            <span class="service-tile__label" data-i18n="svc_android">Build Your Android App</span>
-          </label>
-
-          <input type="checkbox" id="svc-ios-q" class="service-checkbox" value="iOS App">
-          <label for="svc-ios-q" class="service-tile">
-            <span class="service-tile__check"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11l5 5L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="service-tile__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-            <span class="service-tile__icon-wrap service-tile__icon-wrap--sky">
-              <svg class="service-tile__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <span class="service-tile__label" data-i18n="svc_ios">Build Your iOS App</span>
-          </label>
-
-          <input type="checkbox" id="svc-ai-q" class="service-checkbox" value="AI Training for Business">
-          <label for="svc-ai-q" class="service-tile">
-            <span class="service-tile__check"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11l5 5L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="service-tile__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-            <span class="service-tile__icon-wrap service-tile__icon-wrap--coral">
-              <svg class="service-tile__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l8 4-8 4-8-4 8-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 9.5V15c0 1.5 2.7 3 6 3s6-1.5 6-3V9.5" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <span class="service-tile__label" data-i18n="svc_ai">AI Training for Business</span>
-          </label>
-
-          <input type="checkbox" id="svc-aishers-q" class="service-checkbox" value="AIJoeys">
-          <label for="svc-aishers-q" class="service-tile">
-            <span class="service-tile__check"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11l5 5L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="service-tile__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-            <span class="service-tile__icon-wrap service-tile__icon-wrap--sun">
-              <svg class="service-tile__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" stroke="currentColor" stroke-width="1.6"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <span class="service-tile__label" data-i18n="svc_aishers">AIJoeys</span>
-          </label>
-
-          <input type="checkbox" id="svc-shers-q" class="service-checkbox" value="AIShers">
-          <label for="svc-shers-q" class="service-tile">
-            <span class="service-tile__check"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11l5 5L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="service-tile__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-            <span class="service-tile__icon-wrap service-tile__icon-wrap--coral">
-              <svg class="service-tile__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="service-tile__label" data-i18n="svc_shers">AIShers</span>
-          </label>
-
-          <input type="checkbox" id="svc-social-q" class="service-checkbox" value="Social Media &amp; Sales">
-          <label for="svc-social-q" class="service-tile">
-            <span class="service-tile__check"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11l5 5L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="service-tile__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-            <span class="service-tile__icon-wrap service-tile__icon-wrap--sky">
-              <svg class="service-tile__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="5" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 10.9l7.2-3.8M8.4 13.1l7.2 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <span class="service-tile__label" data-i18n="svc_social">Social Media &amp; Sales</span>
-          </label>
-
-          <input type="checkbox" id="svc-content-q" class="service-checkbox" value="Digital Content">
-          <label for="svc-content-q" class="service-tile">
-            <span class="service-tile__check"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11l5 5L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="service-tile__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-            <span class="service-tile__icon-wrap service-tile__icon-wrap--sun">
-              <svg class="service-tile__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="service-tile__label" data-i18n="svc_content">Create Digital Content</span>
-          </label>
-
-          <input type="checkbox" id="svc-other-q" class="service-checkbox" value="Other">
-          <label for="svc-other-q" class="service-tile">
-            <span class="service-tile__check"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11l5 5L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="service-tile__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-            <span class="service-tile__icon-wrap service-tile__icon-wrap--sky">
-              <svg class="service-tile__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="12" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="16" cy="12" r="1.1" fill="currentColor"/></svg>
-            </span>
-            <span class="service-tile__label" data-i18n="svc_other">Other</span>
-          </label>
-
-        </div>
-        <p class="selected-summary" id="selected-summary-q">No services selected yet</p>
-      </fieldset>
-
-      <hr class="action-divider">
-
-      <form class="contact-form" id="contact-form" novalidate onsubmit="return false">
-        <div class="field" id="field-name">
-          <label for="name" data-i18n="form_name">Name</label>
-          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
-          <span class="field__error" id="name-error" aria-live="polite" data-i18n="form_err_name">Please enter your name.</span>
-        </div>
-
-        <div class="recaptcha-row">
-          <div class="g-recaptcha" data-sitekey="6LfM5yktAAAAAPT4Lv9oDFSbVdzBCbhNbhSXkEa5" data-theme="light" id="g-recaptcha" data-callback="onRecaptchaSolved" data-expired-callback="onRecaptchaExpired"></div>
-        </div>
-        <div class="form-cta-row">
-          <button type="button" class="btn btn--primary btn--lg btn--pulse" id="btn-wa" aria-busy="false" disabled>
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.6L4 20l1-4.4A8.5 8.5 0 1121 11.5z" stroke="currentColor" stroke-width="1.8"/></svg>
-            <span data-i18n="form_submit_wa">WhatsApp for Free Consultation</span>
-          </button>
-          <button type="button" class="btn btn--secondary btn--lg" id="btn-email" aria-busy="false" disabled>
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.8"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span data-i18n="form_submit_email">Email for Free Consultation</span>
-          </button>
-        </div>
-        <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
-      </form>
-
-    </div>
-
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="container">
-      <div class="about-inner glass" data-reveal>
-        <div class="about-photo-col">
-          <div class="about-photo-frame">
-            <img src="public/Anurag.png" alt="Anurag Kulkarni, Owner and Founder of Kloudbiz" class="about-photo" width="180" height="180" loading="lazy">
-          </div>
-        </div>
-        <div class="about-text-col">
-          <p class="eyebrow" data-i18n="about_eyebrow">About Us</p>
-          <h2 class="about-name">Anurag Kulkarni</h2>
-        <a href="#about" class="section-share" data-share-id="about" aria-label="Share link to this section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-share-label="about">kloudbiz.com/#about</span></a>
-          <p class="about-role" data-i18n="about_role">Owner &amp; Founder, Kloudbiz</p>
-          <p class="about-bio" data-i18n="about_bio">Polyglot software engineer with 10+ years of experience building applications across multiple platforms and languages. AI expert across ChatGPT, Claude, and CoPilot, with a passion for helping businesses leverage technology to grow.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="faq" id="faq">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <h2 data-i18n="faq_title">FAQs</h2>
-        <a href="#faq" class="section-share" data-share-id="faq" aria-label="Share link to this section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-share-label="faq">kloudbiz.com/#faq</span></a>
-      </div>
-      <div class="faq-list" data-reveal>
-        <details class="faq-item glass">
-          <summary><span data-i18n="faq_q1">How long does a typical project take?</span><svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p data-i18n="faq_a1">It depends on scope — a simple listing or one-page site might be ready within a week; a full app usually takes a few weeks. You'll get a timeframe before any work starts.</p>
-        </details>
-        <details class="faq-item glass">
-          <summary><span data-i18n="faq_q2">Do you handle hosting, or do I need my own hosting account?</span><svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p data-i18n="faq_a2">Either works. I can host things for you start to finish, or set it up under your own account if you'd rather keep ownership of it.</p>
-        </details>
-        <details class="faq-item glass">
-          <summary><span data-i18n="faq_q3">Can I select more than one service?</span><svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p data-i18n="faq_a3">Yes — pick as many as apply. One message covers everything you're interested in, and you'll get a single reply addressing all of it.</p>
-        </details>
-        <details class="faq-item glass">
-          <summary><span data-i18n="faq_q4">What does a project cost?</span><svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p data-i18n="faq_a4">It depends on what you need, so quotes aren't generic. Send a message with a rough idea and you'll get a straight answer back.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <p>© <span id="year"></span> Kloudbiz. <span class="site-version">v1.0.14</span> · <a href="https://www.flaticon.com/free-icon/animal_15622696" title="lion icon" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Lion icon by Freepik</a> · <a href="https://www.flaticon.com/free-icon/artificial-intelligence_4616790" title="AI icon" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">AI icon by Smashicons</a> · Flaticon</p>
-    <a href="https://wa.me/61414491510" class="footer-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.6L4 20l1-4.4A8.5 8.5 0 1121 11.5z" stroke="currentColor" stroke-width="1.8"/></svg>
-      <span>WhatsApp</span>
-    </a>
-  </div>
-</footer>
-
-<div class="sticky-cta" id="sticky-cta">
-  <a href="#quote" class="btn btn--primary" aria-label="Free Consultation">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.6L4 20l1-4.4A8.5 8.5 0 1121 11.5z" stroke="currentColor" stroke-width="1.8"/></svg>
-    <span data-i18n="nav_quote" aria-hidden="true">Free Consultation</span>
-  </a>
-</div>
-
-<script>
-  var I18N = {};  // translations cache; populated lazily from public/i18n/{lang}.json
-  var currentLang = 'en';
-  function loadLang(lang){
-    if (I18N[lang]) return Promise.resolve();
-    return fetch('public/i18n/' + lang + '.json')
-      .then(function(r){ return r.json(); })
-      .then(function(data){ I18N[lang] = data; })
-      .catch(function(){});
-  }
-  function t(key){
-    var d = I18N[currentLang] || I18N.en;
-    if (d && d[key] != null) return d[key];
-    var en = I18N.en;
-    return (en && en[key] != null) ? en[key] : key;
-  }
-  function applyLang(lang){
-    currentLang = lang;
-    document.documentElement.setAttribute('lang', lang);
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var v = t(el.getAttribute('data-i18n'));
-      if (v != null) el.textContent = v;
-    });
-    if (typeof updateSummary === 'function') updateSummary();
-  }
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // theme: defaults to light, toggle persists only for this session (no localStorage)
-  var root = document.body;
-  var themeBtn = document.getElementById('theme-toggle');
-  function applyTheme(isDark){
-    root.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    var rc = document.getElementById('g-recaptcha');
-    if (rc) {
-      rc.setAttribute('data-theme', isDark ? 'dark' : 'light');
-      if (typeof grecaptcha !== 'undefined' && typeof grecaptcha.reset === 'function') { grecaptcha.reset(); }
-    }
-  }
-  applyTheme(false);
-  themeBtn.addEventListener('click', function(){
-    applyTheme(root.getAttribute('data-theme') !== 'dark');
-  });
-
-  // ===== THEME PALETTE =====
-  // Config: edit the hex codes here (or add a palette) to re-skin the
-  // site. Each palette carries a light + dark set of the five role
-  // colours consumed by the CSS config block at the top of this file.
-  // The header picker switches palettes live; the choice persists in
-  // localStorage ('kb-palette'). Default is DEFAULT_PALETTE below.
-  var PALETTES = {
-    'clean-slate':    { light:{bg:'#FAFAFA',text:'#1A1A2E',accent:'#4361EE',accent2:'#B5C0FF',cta:'#3A0CA3'},
-                        dark: {bg:'#0F0F1A',text:'#E8E8F0',accent:'#7B93FF',accent2:'#2A2A4A',cta:'#4CC9F0'} },
-    'forest-calm':    { light:{bg:'#F6F7F2',text:'#22302A',accent:'#2D6A4F',accent2:'#D8E2DC',cta:'#40916C'},
-                        dark: {bg:'#121A16',text:'#E3EDE7',accent:'#74C69D',accent2:'#1F2E27',cta:'#52B788'} },
-    'warm-editorial': { light:{bg:'#FFFDF7',text:'#2B2118',accent:'#C05621',accent2:'#F3E3CB',cta:'#9C4221'},
-                        dark: {bg:'#191410',text:'#F2E9DF',accent:'#ED8936',accent2:'#2E2419',cta:'#DD6B20'} },
-    'berry-pop':      { light:{bg:'#FDF8FB',text:'#2D1B2E',accent:'#B5179E',accent2:'#F1D4EB',cta:'#7209B7'},
-                        dark: {bg:'#17101A',text:'#F0E4F2',accent:'#F072D8',accent2:'#2C1E33',cta:'#9D4EDD'} },
-    'mono-pro':       { light:{bg:'#FFFFFF',text:'#111111',accent:'#555555',accent2:'#EAEAEA',cta:'#000000'},
-                        dark: {bg:'#0A0A0A',text:'#F5F5F5',accent:'#AAAAAA',accent2:'#222222',cta:'#FFFFFF'} },
-    'ocean-teal':     { light:{bg:'#F5FBFB',text:'#12343B',accent:'#0E7C7B',accent2:'#CDEDEC',cta:'#086972'},
-                        dark: {bg:'#0B1B1E',text:'#DDF3F2',accent:'#35C2C1',accent2:'#14313A',cta:'#17A2A0'} }
-  };
-  var DEFAULT_PALETTE = 'clean-slate';
-  var paletteSelect = document.getElementById('palette-select');
-  function applyPalette(key){
-    var p = PALETTES[key] || PALETTES[DEFAULT_PALETTE];
-    var s = root.style;
-    s.setProperty('--cl-bg', p.light.bg);
-    s.setProperty('--cl-text', p.light.text);
-    s.setProperty('--cl-accent', p.light.accent);
-    s.setProperty('--cl-accent2', p.light.accent2);
-    s.setProperty('--cl-cta', p.light.cta);
-    s.setProperty('--cd-bg', p.dark.bg);
-    s.setProperty('--cd-text', p.dark.text);
-    s.setProperty('--cd-accent', p.dark.accent);
-    s.setProperty('--cd-accent2', p.dark.accent2);
-    s.setProperty('--cd-cta', p.dark.cta);
-  }
-  var savedPalette = DEFAULT_PALETTE;
-  try { var sp = localStorage.getItem('kb-palette'); if (sp && PALETTES[sp]) savedPalette = sp; } catch (e) {}
-  applyPalette(savedPalette);
-  if (paletteSelect) {
-    paletteSelect.value = savedPalette;
-    paletteSelect.addEventListener('change', function(){
-      applyPalette(this.value);
-      try { localStorage.setItem('kb-palette', this.value); } catch (e) {}
-    });
-  }
-
-  // mobile nav
-  var toggle = document.getElementById('nav-toggle');
-  var links = document.getElementById('nav-links');
-  toggle.addEventListener('click', function(){
-    var open = links.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  links.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      links.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // scroll reveal
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealEls = document.querySelectorAll('[data-reveal]');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
-  } else {
-    var observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting){
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    revealEls.forEach(function(el){ observer.observe(el); });
-  }
-
-  // sticky CTA visibility (hide while the top action section is in view)
-  var actionEl = document.querySelector('.action#quote');
-  var stickyCta = document.getElementById('sticky-cta');
-  var ctaObserver = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      stickyCta.classList.toggle('is-visible', !entry.isIntersecting);
-    });
-  }, { threshold: 0 });
-  ctaObserver.observe(actionEl);
-
-  // service picker summary
-  var checkboxes = document.querySelectorAll('.action#quote .service-checkbox');
-  var summaryEl = document.getElementById('selected-summary-q');
-  function selectedServices(){
-    return Array.from(checkboxes).filter(function(c){ return c.checked; }).map(function(c){ return c.value; });
-  }
-  var SERVICE_KEY = {'Website':'name_web','Google Listing':'name_gbl','Android App':'name_android','iOS App':'name_ios','AI Training for Business':'name_ai','AIJoeys':'name_aishers','AIShers':'name_shers','Social Media & Sales':'name_social','Digital Content':'name_content','Other':'name_other'};
-  function updateSummary(){
-    var picked = selectedServices();
-    if (picked.length){
-      var names = picked.map(function(v){ return t(SERVICE_KEY[v] || v); });
-      summaryEl.textContent = t('picker_selected') + ' ' + names.join(', ');
-    } else {
-      summaryEl.textContent = t('picker_none');
-    }
-  }
-  checkboxes.forEach(function(cb){ cb.addEventListener('change', updateSummary); });
-  updateSummary();
-
-  // language picker: load saved/current language then apply; lazy-load on change
-  var langSelect = document.getElementById('lang-select');
-  try { var s = localStorage.getItem('kb-lang'); if (s) currentLang = s; } catch (e) {}
-  langSelect.value = currentLang;
-  var toLoad = [loadLang(currentLang)];
-  if (currentLang !== 'en') toLoad.push(loadLang('en'));
-  Promise.all(toLoad).then(function(){ applyLang(currentLang); });
-  langSelect.addEventListener('change', function(){
-    var lang = langSelect.value;
-    loadLang(lang).then(function(){
-      applyLang(lang);
-      try { localStorage.setItem('kb-lang', lang); } catch (e) {}
-    });
-  });
-
-
-  // reCAPTCHA v2 callbacks — enable/disable CTA buttons
-  window.onRecaptchaSolved = function(){
-    document.getElementById('btn-wa').disabled = false;
-    document.getElementById('btn-email').disabled = false;
-  };
-  window.onRecaptchaExpired = function(){
-    document.getElementById('btn-wa').disabled = true;
-    document.getElementById('btn-email').disabled = true;
-  };
-
-  // contact form: validate and build consultation messages
-  var WHATSAPP_NUMBER = '61414491510'; // 0414 491 510 in international format
-  var EMAIL_ADDRESS = 'info@kloudbiz.com';
-  var formStatus = document.getElementById('form-status');
-
-  var nameInput = document.getElementById('name');
-  var fieldName = document.getElementById('field-name');
-  nameInput.addEventListener('input', function(){
-    if (this.value.trim()) fieldName.classList.remove('is-invalid');
-  });
-  nameInput.addEventListener('blur', function(){
-    fieldName.classList.toggle('is-invalid', !this.value.trim());
-  });
-
-  function validateForm(){
-    formStatus.className = 'form-status';
-    formStatus.textContent = '';
-    var name = nameInput.value.trim();
-    var picked = selectedServices();
-    fieldName.classList.toggle('is-invalid', !name);
-    if (!name){ nameInput.focus(); return null; }
-    if (picked.length === 0){
-      formStatus.textContent = t('form_err_service');
-      formStatus.classList.add('is-error');
-      return null;
-    }
-    return { name: name, picked: picked };
-  }
-
-  document.getElementById('btn-wa').addEventListener('click', function(){
-    var data = validateForm();
-    if (!data) return;
-    var btn = this;
-    btn.setAttribute('aria-busy', 'true');
-    formStatus.textContent = t('form_opening_wa');
-    formStatus.classList.add('is-success');
-    var bullets = data.picked.map(function(s){ return '  • ' + s; }).join('\n');
-    var lines = [
-      "Hey Kloudbiz! 👋 I'm *" + data.name + "* and I'd like to book a free consultation.",
-      "",
-      "*Services I'm interested in:*",
-      bullets,
-      "",
-      "Looking forward to hearing from you!"
-    ];
-    var text = encodeURIComponent(lines.join('\n'));
-    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + text, '_blank', 'noopener');
-    setTimeout(function(){ btn.setAttribute('aria-busy', 'false'); }, 3000);
-  });
-
-  document.getElementById('btn-email').addEventListener('click', function(){
-    var data = validateForm();
-    if (!data) return;
-    var btn = this;
-    btn.setAttribute('aria-busy', 'true');
-    formStatus.textContent = t('form_opening_email');
-    formStatus.classList.add('is-success');
-    var bullets = data.picked.map(function(s){ return '  • ' + s; }).join('\n');
-    var subject = encodeURIComponent('Free Consultation Request — ' + data.picked.join(', '));
-    var body = encodeURIComponent(
-      "Hi Kloudbiz,\n\nI'm " + data.name + " and I'd like to book a free consultation.\n\n" +
-      "Services I'm interested in:\n" + bullets + "\n\nLooking forward to hearing from you!"
-    );
-    window.location.href = 'mailto:' + EMAIL_ADDRESS + '?subject=' + subject + '&body=' + body;
-    setTimeout(function(){ btn.setAttribute('aria-busy', 'false'); }, 3000);
-  });
-
-  // register service worker for caching
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(function(){});
-  }
-
-  // Promo product slider — auto-advances every 15s, pauses on hover/focus
-  (function(){
-    var slider = document.getElementById('promo-slider');
-    if (!slider) return;
-    var track = slider.querySelector('.promo-track');
-    var slides = slider.querySelectorAll('.promo-slide');
-    var dots = slider.querySelectorAll('.promo-dot');
-    if (slides.length < 2) return;
-    var i = 0, timer = null;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function go(n){
-      i = (n + slides.length) % slides.length;
-      track.style.transform = 'translateX(' + (-i * 100) + '%)';
-      dots.forEach(function(d, k){ d.classList.toggle('is-active', k === i); d.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
-      slides.forEach(function(s, k){ s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
-    }
-    function start(){ if (reduce) return; stop(); timer = setInterval(function(){ go(i + 1); }, 15000); }
-    function stop(){ if (timer){ clearInterval(timer); timer = null; } }
-    dots.forEach(function(d){ d.addEventListener('click', function(){ go(parseInt(d.getAttribute('data-slide'), 10)); start(); }); });
-    slider.addEventListener('mouseenter', stop);
-    slider.addEventListener('mouseleave', start);
-    slider.addEventListener('focusin', stop);
-    slider.addEventListener('focusout', start);
-    go(0); start();
-  })();
-
-  // Section scroll-spy (updates URL hash) + share-link clipboard copy
-  (function(){
-    var spySections = document.querySelectorAll('main > section[id]');
-    if (!('IntersectionObserver' in window)) return;
-    // Only update the hash once the user has actually scrolled — setting it
-    // during initial load makes the browser jump to that section's anchor.
-    var userScrolled = false;
-    window.addEventListener('scroll', function(){ userScrolled = true; }, {once:true, passive:true});
-    var spy = new IntersectionObserver(function(entries){
-      if (!userScrolled) return;
-      entries.forEach(function(e){
-        if (e.isIntersecting){
-          try { history.replaceState(null,'','#'+e.target.id); } catch(er){}
-        }
-      });
-    },{threshold:0.35});
-    spySections.forEach(function(s){ spy.observe(s); });
-    document.querySelectorAll('.section-share').forEach(function(btn){
-      btn.addEventListener('click',function(ev){
-        ev.preventDefault();
-        var id = btn.getAttribute('data-share-id');
-        var url = window.location.origin + window.location.pathname + '#' + id;
-        if (navigator.clipboard){
-          navigator.clipboard.writeText(url).then(function(){
-            btn.classList.add('copied');
-            var sp = btn.querySelector('[data-share-label]');
-            var orig = sp.textContent;
-            sp.textContent = 'Link copied!';
-            setTimeout(function(){ btn.classList.remove('copied'); sp.textContent = orig; },2200);
-          });
-        } else {
-          window.location.hash = '#' + id;
-        }
-      });
-    });
-  })();
-</script>
-
-</body>
+    </footer>
+  </body>
 </html>
